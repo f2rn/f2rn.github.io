@@ -5,22 +5,28 @@ import { graphql, Link, type HeadFC, type PageProps } from 'gatsby';
 import Layout from '../../components/layout';
 import Comments from '../../components/comments';
 import Seo from '../../components/seo';
+import ViewCount from '../../components/viewCount';
 
 import type { PostMeta } from '../../types';
+import { useIncreaseViews } from '../../hooks/useIncreaseViews';
 
 type Data = { markdownRemark: { html: string; frontmatter: PostMeta } };
 
 const PostPage = ({ data, location }: PageProps<Data>) => {
   const { html, frontmatter: post } = data.markdownRemark;
 
+  useIncreaseViews(post.slug);
+
   return (
     <Layout pathname={location.pathname}>
       <main className="mx-auto max-w-3xl px-6 pb-20 pt-8">
         <article>
           <header className="mb-10 flex flex-col gap-3 border-b border-surface-raised pb-8">
-            <time className="font-hand text-lg font-bold text-muted">
-              {post.date}
-            </time>
+            <div className="flex justify-between font-hand text-lg font-bold text-muted">
+              <time>{post.date}</time>
+              <ViewCount slug={post.slug} />
+            </div>
+
             <h1 className="text-3xl leading-normal md:text-[40px]">
               {post.title}
             </h1>

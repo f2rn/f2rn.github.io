@@ -2015,6 +2015,18 @@
   dependencies:
     defer-to-connect "^2.0.1"
 
+"@tanstack/query-core@5.108.5":
+  version "5.108.5"
+  resolved "https://registry.yarnpkg.com/@tanstack/query-core/-/query-core-5.108.5.tgz#24deb311c81eb36f6214a0b9f73be451d4685907"
+  integrity sha512-jdRxvdXnM+BnmwRtKUjeSeML/Tqi/Nwe4tzMe9OtnQAZNGDe3fi2W2OeC3Tj1v77o5BtOEJQgjMKXVz+OOxKFQ==
+
+"@tanstack/react-query@^5.108.5":
+  version "5.108.5"
+  resolved "https://registry.yarnpkg.com/@tanstack/react-query/-/react-query-5.108.5.tgz#8e69526cb26f4b810e08a1fb7a4ab11388ddf166"
+  integrity sha512-LdEDnALG7eaWKJ0qkkdU9RsT7DCsy4p4yepOsGbXETfiwI/mXQej3kwuFBQNDN5iJSC8gpmJB+JBI7nhCPooeg==
+  dependencies:
+    "@tanstack/query-core" "5.108.5"
+
 "@tokenizer/token@^0.3.0":
   version "0.3.0"
   resolved "https://registry.yarnpkg.com/@tokenizer/token/-/token-0.3.0.tgz#fe98a93fe789247e998c75e74e9c7c63217aa276"
