@@ -10,7 +10,7 @@ const db = mysql.createPool({
 });
 
 const origins: string[] = (
-  process.env.CORS_ORIGINS ?? 'https://fernni30.github.io'
+  process.env.CORS_ORIGINS ?? 'https://0x-denken.github.io'
 ).split(',');
 const port = Number(process.env.PORT || 4000);
 
