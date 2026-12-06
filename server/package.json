@@ -5,7 +5,7 @@
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
-    "dev": "node --env-file=.env --watch src/server.ts"
+    "dev": "tsx --env-file=.env --watch src/server.ts"
   },
   "engines": {
     "node": ">=22"
