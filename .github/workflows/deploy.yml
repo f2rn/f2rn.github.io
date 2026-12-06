@@ -3,6 +3,9 @@ name: Deploy Gatsby to GitHub Pages
 on:
   push:
     branches: [main]
+    paths:
+      - 'client/**'
+      - '.github/workflows/deploy.yml'
   workflow_dispatch:
 
 permissions:
@@ -10,20 +13,30 @@ permissions:
   pages: write
   id-token: write
 
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: client
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22 # 로컬에서 빌드되는 버전(node -v)에 맞추세요
-      - run: corepack enable
+          node-version-file: client/.nvmrc
+          cache: yarn
+          cache-dependency-path: client/yarn.lock
       - run: yarn install --frozen-lockfile
       - run: yarn build
+        env:
+          GATSBY_API_URL: ${{ vars.GATSBY_API_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: public
+          path: client/public # uses 단계는 루트 기준 경로
 
   deploy:
     needs: build
