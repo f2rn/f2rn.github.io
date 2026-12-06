@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { API_URL, fetchViews, viewsKey } from '../api/view';
+import { API_URL, fetchViews, viewsKey } from '../req/view';
 
 /** 글 하나의 조회수. 같은 slug는 캐시를 함께 씁니다. */
 const useViews = (slug: string) =>

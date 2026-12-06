@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { API_URL, increaseViews, viewsKey } from '../api/view';
+import { API_URL, increaseViews, viewsKey } from '../req/view';
 
 export const useIncreaseViews = (slug: string) => {
   const client = useQueryClient();
