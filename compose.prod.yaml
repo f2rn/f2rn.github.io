@@ -1,0 +1,49 @@
+services:
+  mysql:
+    image: mysql:9.3
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: blog
+      MYSQL_USER: blog
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - blog-mysql-data:/var/lib/mysql
+      - ./server/db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ['CMD', 'mysqladmin', 'ping', '-h', '127.0.0.1']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build: ./server
+    restart: unless-stopped
+    environment:
+      DB_HOST: mysql
+      DB_USER: blog
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: blog
+      CORS_ORIGINS: https://fernni30.github.io
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  web:
+    image: httpd:2.4
+    restart: unless-stopped
+    environment:
+      API_DOMAIN: ${API_DOMAIN}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./apache/httpd.conf:/usr/local/apache2/conf/httpd.conf:ro
+      - apache-md:/usr/local/apache2/md
+    depends_on:
+      - api
+
+volumes:
+  blog-mysql-data:
+  apache-md:

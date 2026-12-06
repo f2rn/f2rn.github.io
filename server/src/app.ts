@@ -17,6 +17,7 @@ export function createApp(
   { origins = [] }: { origins?: string[] } = {},
 ) {
   const app = express();
+  app.set('trust proxy', 1);
   app.use(cors({ origin: origins }));
   app.use(express.json({ limit: '1kb' }));
 
