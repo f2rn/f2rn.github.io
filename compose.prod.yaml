@@ -24,7 +24,7 @@ services:
       DB_USER: blog
       DB_PASSWORD: ${DB_PASSWORD}
       DB_NAME: blog
-      CORS_ORIGINS: https://0x-denken.github.io
+      CORS_ORIGINS: https://f2rn.github.io
     depends_on:
       mysql:
         condition: service_healthy

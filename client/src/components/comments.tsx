@@ -1,7 +1,7 @@
 import * as React from 'react';
 
 // 댓글(GitHub 이슈)이 저장될 공개 저장소
-const REPO = '0x-denken/0x-denken.github.io';
+const REPO = 'f2rn/f2rn.github.io';
 // 밝은 화면을 원하면 'github-light'로 바꾸세요
 const THEME = 'github-dark';
 
