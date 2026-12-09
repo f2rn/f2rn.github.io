@@ -2,7 +2,7 @@ import type { GatsbyConfig } from 'gatsby';
 
 const config: GatsbyConfig = {
   siteMetadata: {
-    title: '0xDenken — Tech Blog',
+    title: 'f2rn — Tech Blog',
     description: '오늘의 기록, 차곡차곡',
   },
   plugins: [
