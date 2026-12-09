@@ -1,5 +1,5 @@
 ---
-slug: tryhackme-phishing-Email-In-Action
+slug: tryhackme-phishing-email-in-action
 x: 20
 y: -70
 title: <tryhackme> Phishing Email in Action

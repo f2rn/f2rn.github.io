@@ -1,5 +1,5 @@
 ---
-slug: tryhackme-phishing-Analysis-Tool
+slug: tryhackme-phishing-analysis-tool
 x: 130
 y: 90
 title: <tryhackme> Phishing Analysis Tool
@@ -8,6 +8,7 @@ date: 2026-11-29
 tags:
   - soc
   - tryhackme
+  - solved
   - phishing analysis
 cover: Phishing Analysis
 ---
