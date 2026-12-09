@@ -1,7 +1,7 @@
 ---
 slug: tryhackme-mitre
-x: -240
-y: 90
+x: -200
+y: 150
 title: <tryhackme> MITRE
 description: tryhackme MITRE 문제 풀이
 date: 2026-11-27

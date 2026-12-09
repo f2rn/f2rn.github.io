@@ -6,42 +6,41 @@ import Layout from '../components/layout';
 import Seo from '../components/seo';
 
 import Space from '../components/space';
+import { toLabel } from '../components/space/label';
 
 import type { PostMeta } from '../types';
 import type { StarGroup } from '../components/space/type';
 
 type Node = {
-  parent: { relativeDirectory: string };
+  parent: { relativeDirectory: string; relativePath: string };
   frontmatter: PostMeta & { x: number | null; y: number | null };
 };
 
 type Data = { allMarkdownRemark: { nodes: Node[] } };
 
-// content/posts 아래 폴더 이름 → 별자리 이름. 없는 폴더는 폴더 이름을 그대로 다듬어 씁니다.
-const CATEGORY_LABELS: Record<string, string> = {
-  cyber_defence_framworks: 'Cyber Defence',
-  phishing_analysis: 'Phishing Analysis',
-};
-
 const toGroups = (nodes: Node[]): StarGroup[] => {
-  // 폴더 이름 순서(1_, 2_, …, 10_)가 곧 별을 잇는 순서입니다.
+  // 파일 경로 순서(1_, 2_, …, 10_)가 곧 별을 잇는 순서입니다.
   const sorted = [...nodes].sort((a, b) =>
-    a.parent.relativeDirectory.localeCompare(b.parent.relativeDirectory, 'en', {
+    a.parent.relativePath.localeCompare(b.parent.relativePath, 'en', {
       numeric: true,
     }),
   );
+
+  // 글이 들어 있는 마지막 폴더가 곧 별자리입니다.
   const byFolder = new Map<string, Node[]>();
   sorted.forEach((node) => {
-    const key = node.parent.relativeDirectory.split('/')[0];
+    const key = node.parent.relativeDirectory || 'posts';
     byFolder.set(key, [...(byFolder.get(key) ?? []), node]);
   });
 
   return [...byFolder].map(([key, list], row) => {
     // 좌표(x, y)를 적지 않은 글은 지도 아래쪽의 묶음별 줄에 차례로 놓습니다.
     let unplaced = 0;
+    const folders = key.split('/');
     return {
       key,
-      label: CATEGORY_LABELS[key] ?? key.replace(/_/g, ' '),
+      label: toLabel(folders[folders.length - 1]),
+      parent: folders.slice(0, -1).join('/'),
       posts: list.map(({ frontmatter }) => {
         if (frontmatter.x != null && frontmatter.y != null) {
           return { ...frontmatter, x: frontmatter.x, y: frontmatter.y };
@@ -72,6 +71,7 @@ export const query = graphql`
         parent {
           ... on File {
             relativeDirectory
+            relativePath
           }
         }
         frontmatter {
