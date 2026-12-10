@@ -29,6 +29,16 @@ const config: GatsbyConfig = {
         icon: `src/logo/icon.png`,
       },
     },
+    {
+      resolve: `gatsby-plugin-google-gtag`,
+      options: {
+        trackingIds: [`G-ZD4PS76583`],
+        pluginConfig: {
+          head: false,
+          respectDNT: true,
+        },
+      },
+    },
   ],
 };
 
