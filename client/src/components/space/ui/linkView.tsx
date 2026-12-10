@@ -1,7 +1,7 @@
 import * as React from 'react';
+import { shift } from '../utils/calGeometry';
 
-import type { MapLink, Side } from './type';
-import type { Point } from './spaceMap/type';
+import type { MapLink, Point } from '../type';
 
 type Props = { links: MapLink[]; active: Set<string> };
 
@@ -9,24 +9,11 @@ type Props = { links: MapLink[]; active: Set<string> };
 const reach = (a: Point, b: Point) =>
   Math.min(220, Math.max(30, Math.hypot(a.x - b.x, a.y - b.y) * 0.4));
 
-const lead = (point: Point, side: Side, length: number): Point => {
-  switch (side) {
-    case 'top':
-      return { x: point.x, y: point.y - length };
-    case 'bottom':
-      return { x: point.x, y: point.y + length };
-    case 'left':
-      return { x: point.x - length, y: point.y };
-    default:
-      return { x: point.x + length, y: point.y };
-  }
-};
-
 // Obsidian 캔버스처럼, 나가는 방향으로 부드럽게 휘어지는 선
 const toPath = ({ from, to, fromSide, toSide }: MapLink) => {
   const length = reach(from, to);
-  const a = lead(from, fromSide, length);
-  const b = lead(to, toSide, length);
+  const a = shift(from, fromSide, length);
+  const b = shift(to, toSide, length);
   return `M ${from.x} ${from.y} C ${a.x} ${a.y}, ${b.x} ${b.y}, ${to.x} ${to.y}`;
 };
 

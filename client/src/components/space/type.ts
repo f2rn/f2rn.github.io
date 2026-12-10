@@ -1,15 +1,14 @@
-import type { Point } from './spaceMap/type';
 import type { PostMeta } from '../../types';
 
-export type MapPost = PostMeta & Point;
+export type Point = { x: number; y: number };
 
 export type Side = 'top' | 'right' | 'bottom' | 'left';
 
-// 지도 위의 별 하나 (글 하나). (x, y)는 별의 가운데입니다.
-// label: 이 별이 속한 별자리 이름 (미리보기 카드에 나옵니다)
-export type MapStar = MapPost & { id: string; path: string; label: string };
+export type PostEntry = { path: string; meta: PostMeta };
 
-// 지도 위의 폴더·주제 글자 하나. (x, y)는 글자의 가운데입니다.
+export type MapStar = PostMeta &
+  Point & { id: string; path: string; label: string };
+
 export type MapLabel = {
   id: string;
   text: string;
@@ -18,7 +17,6 @@ export type MapLabel = {
   halfWidth: number;
 };
 
-// 별·글자 사이의 선 하나. from/to는 선이 닿는 자리이고, side는 선이 나가는 방향입니다.
 export type MapLink = {
   id: string;
   fromId: string;
@@ -35,3 +33,28 @@ export type SpaceMapData = {
   labels: MapLabel[];
   links: MapLink[];
 };
+
+export interface CanvasNode {
+  id: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  type: 'text' | 'file' | 'link' | 'group';
+  file?: string;
+  text?: string;
+  url?: string;
+  color?: string;
+}
+
+export interface CanvasEdge {
+  id: string;
+  fromNode: string;
+  toNode: string;
+  fromSide?: Side;
+  toSide?: Side;
+  label?: string;
+  color?: string;
+}
+
+export type CanvasData = { nodes: CanvasNode[]; edges: CanvasEdge[] };

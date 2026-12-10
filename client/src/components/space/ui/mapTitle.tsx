@@ -2,7 +2,8 @@ import * as React from 'react';
 
 import { Link } from 'gatsby';
 
-const SpaceMapTitle = () => {
+/** 지도 왼쪽 위의 홈 제목 */
+const MapTitle = () => {
   return (
     <header className="flex flex-col items-start gap-1">
       <p className="hidden font-hand text-xl font-bold text-muted md:block">
@@ -24,4 +25,4 @@ const SpaceMapTitle = () => {
   );
 };
 
-export default SpaceMapTitle;
+export default MapTitle;

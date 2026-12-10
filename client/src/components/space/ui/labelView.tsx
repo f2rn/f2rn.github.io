@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-import type { MapLabel } from './type';
+import type { MapLabel } from '../type';
 
 type Props = { label: MapLabel; highlight: boolean };
 

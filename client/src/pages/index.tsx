@@ -6,9 +6,11 @@ import Layout from '../components/layout';
 import Seo from '../components/seo';
 
 import Space from '../components/space';
-import { toSpaceMap, type PostEntry } from '../components/space/canvas';
 
 import canvas from '../../content/posts/home.canvas';
+
+import { PostEntry } from '../components/space/type';
+import { toSpaceMap } from '../components/space/utils/canvasToSpaceData';
 
 import type { PostMeta } from '../types';
 

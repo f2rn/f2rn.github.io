@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-import { MAX_SCALE, MIN_SCALE } from './utils';
+import { MAX_SCALE, MIN_SCALE } from '../utils/viewport';
 
 // + / − 버튼 한 번에 바뀌는 비율
 const STEP = 0.2;

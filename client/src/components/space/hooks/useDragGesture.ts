@@ -1,88 +1,30 @@
 import * as React from 'react';
 
-import {
-  clamp,
-  distance,
-  DRAG_THRESHOLD,
-  middle,
-  move,
-  positionOf,
-  toCenter,
-  zoomAt,
-} from './utils';
+import { distance, DRAG_THRESHOLD, middle } from '../utils/viewport';
 
-import type { Point, View } from './type';
-
-const ORIGIN: View = { x: 0, y: 0, scale: 1 };
-
-export const useMapView = (
-  viewportRef: React.RefObject<HTMLDivElement>,
-  stars: Point[],
-  focus: Point,
-) => {
-  const [view, setView] = React.useState(ORIGIN);
-  const [home, setHome] = React.useState(ORIGIN);
-
-  React.useEffect(() => {
-    const box = viewportRef.current?.getBoundingClientRect();
-    if (!box) return;
-    const fits = stars.every((star) => Math.abs(star.x) + 60 <= box.width / 2);
-    const first = fits ? ORIGIN : { x: -focus.x, y: -focus.y, scale: 1 };
-    setHome(first);
-    setView(first);
-  }, []);
-
-  const pan = (dx: number, dy: number) =>
-    setView((v) => clamp(move(v, dx, dy), stars));
-
-  /** anchor를 기준으로 확대·축소한 뒤, shift만큼 옮깁니다. */
-  const zoom = (factor: number, anchor: Point, shift: Point = { x: 0, y: 0 }) =>
-    setView((v) =>
-      clamp(move(zoomAt(v, factor, anchor), shift.x, shift.y), stars),
-    );
-
-  /** 확대 비율을 step만큼 더합니다. (+, − 버튼) */
-  const zoomStep = (step: number) =>
-    setView((v) =>
-      clamp(zoomAt(v, (v.scale + step) / v.scale, { x: 0, y: 0 }), stars),
-    );
-
-  const reset = () => setView(home);
-
-  // 키보드로 이동하다가 화면 밖의 별에 도착하면, 보이도록 지도를 옮겨요.
-  const reveal = (event: React.FocusEvent) => {
-    const target = event.target as HTMLElement;
-
-    const box = viewportRef.current?.getBoundingClientRect();
-    if (!box || !target.matches(':focus-visible')) return;
-
-    const rect = target.getBoundingClientRect();
-
-    const shift = (a: number, b: number, min: number, max: number) => {
-      if (a < min) return min - a + 16;
-      if (b > max) return max - b - 16;
-      return 0;
-    };
-
-    const dx = shift(rect.left, rect.right, box.left, box.right);
-    const dy = shift(rect.top, rect.bottom, box.top, box.bottom - 150);
-
-    if (dx || dy) setView((v) => move(v, dx, dy));
-  };
-
-  const isHome =
-    view.x === home.x && view.y === home.y && view.scale === home.scale;
-
-  return { view, isHome, pan, zoom, zoomStep, reset, reveal };
-};
+import type { Point } from '../type';
 
 type Handlers = {
   onPan: (dx: number, dy: number) => void;
   onPinch: (factor: number, anchor: Point, shift: Point) => void;
 };
 
+const positionOf = (e: React.PointerEvent): Point => ({
+  x: e.clientX,
+  y: e.clientY,
+});
+
+// 화면 좌표를 element의 가운데가 (0, 0)인 좌표로 바꿉니다.
+const toCenter = (point: Point, element: Element): Point => {
+  const box = element.getBoundingClientRect();
+  return {
+    x: point.x - box.left - box.width / 2,
+    y: point.y - box.top - box.height / 2,
+  };
+};
+
 /** "손가락(마우스)이 어떻게 움직였나"를 해석합니다. 지도는 몰라도 됩니다. */
-export const useDragGesture = ({ onPan, onPinch }: Handlers) => {
+const useDragGesture = ({ onPan, onPinch }: Handlers) => {
   const pointers = React.useRef(new Map<number, Point>());
   const start = React.useRef<Point>({ x: 0, y: 0 });
 
@@ -169,3 +111,5 @@ export const useDragGesture = ({ onPan, onPinch }: Handlers) => {
     },
   };
 };
+
+export default useDragGesture;

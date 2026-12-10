@@ -1,22 +1,23 @@
 import * as React from 'react';
 
-import { spaceMapBackgroundStyle } from './utils';
-import { useDragGesture, useMapView } from './hooks';
-
 import ZoomControls from './zoomControls';
 
-import type { Point } from './type';
-import SpaceMapTitle from './title';
+import { backgroundStyle } from '../utils/background';
+
+import useMapView from '../hooks/useMapView';
+import useDragGesture from '../hooks/useDragGesture';
+
+import type { Point } from '../type';
 
 type Props = {
   points: Point[];
   focus: Point;
+  header: React.ReactNode;
   preview: React.ReactNode;
   children: React.ReactNode;
 };
 
-/** 고정된 좌표의 지도를 끌어서 옮기고, 버튼이나 두 손가락으로 확대·축소합니다. */
-const SpaceMap = ({ children, points, focus, preview }: Props) => {
+const SpaceViewport = ({ points, focus, header, preview, children }: Props) => {
   const viewportRef = React.useRef<HTMLDivElement>(null);
   const { view, isHome, pan, zoom, zoomStep, reset, reveal } = useMapView(
     viewportRef,
@@ -35,7 +36,7 @@ const SpaceMap = ({ children, points, focus, preview }: Props) => {
         onFocus={reveal}
         className={`absolute inset-0 touch-none select-none overflow-clip ${dragging ? 'cursor-grabbing' : 'cursor-grab'}`}
         style={{
-          ...spaceMapBackgroundStyle(view),
+          ...backgroundStyle(view),
           transition: `background-position ${smooth}, background-size ${smooth}`,
         }}
       >
@@ -52,7 +53,7 @@ const SpaceMap = ({ children, points, focus, preview }: Props) => {
       </div>
 
       <div className="pointer-events-none absolute left-2 top-2 z-10 rounded-[20px] bg-bg/90 px-4 py-1 md:left-6 md:top-4 md:px-6 md:py-3 [&_a]:pointer-events-auto">
-        <SpaceMapTitle />
+        {header}
       </div>
 
       <ZoomControls
@@ -69,4 +70,4 @@ const SpaceMap = ({ children, points, focus, preview }: Props) => {
   );
 };
 
-export default SpaceMap;
+export default SpaceViewport;
