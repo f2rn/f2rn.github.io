@@ -1,0 +1,36 @@
+{
+	"nodes":[
+		{"id":"9172ea957902a2d7","type":"text","text":"tryhackme","x":-828,"y":440,"width":250,"height":60},
+		{"id":"d1057f261fe1804c","type":"text","text":"cyber defence frameworks","x":-440,"y":440,"width":250,"height":60},
+		{"id":"3e4a4fb6f904bd4b","type":"file","file":"posts/tryhackme/cyber_defence_framworks/1_pyramid_of_pain.md","x":-240,"y":640,"width":660,"height":200},
+		{"id":"63d2ba8b5ddf7183","type":"file","file":"posts/tryhackme/phishing_analysis/1_phishing_analysis_fundamental.md","x":-240,"y":1600,"width":660,"height":160},
+		{"id":"d4cc1282063a4d6d","type":"file","file":"posts/tryhackme/cyber_defence_framworks/3_mitre.md","x":560,"y":640,"width":680,"height":200},
+		{"id":"45807cf25b217722","type":"file","file":"posts/tryhackme/cyber_defence_framworks/2_cyber_kill_chain.md","x":160,"y":1040,"width":660,"height":160},
+		{"id":"6af30038f3cca9d5","type":"text","text":"phishing analysis","x":-440,"y":1440,"width":250,"height":60},
+		{"id":"936c02d60cbf67e0","type":"file","file":"posts/tryhackme/phishing_analysis/3_phising_analysis_tool.md","x":560,"y":1600,"width":660,"height":160},
+		{"id":"0e1371529e41ccce","type":"text","text":"dev","x":-828,"y":-100,"width":250,"height":60},
+		{"id":"89f1c9f4dcf693b8","type":"text","text":"server","x":-440,"y":-100,"width":250,"height":60},
+		{"id":"728a3ff94169cc17","type":"text","text":"web server","x":-60,"y":-100,"width":250,"height":60},
+		{"id":"2d3138b4e89f35dd","type":"file","file":"posts/dev/server/web_server/1_웹서버란?.md","x":290,"y":80,"width":540,"height":140},
+		{"id":"59233821790d6445","type":"file","file":"posts/tryhackme/phishing_analysis/2_phishing_emails_in_action.md","x":160,"y":1960,"width":660,"height":160},
+		{"id":"099eaf898f370387","type":"file","file":"posts/tryhackme/phishing_analysis/6_snapped_fishing_line.md","x":1860,"y":1960,"width":660,"height":160},
+		{"id":"4aad1292e994db79","type":"file","file":"posts/tryhackme/phishing_analysis/4_phising_prevention.md","x":1080,"y":1960,"width":660,"height":160},
+		{"id":"ef0d10909046506e","type":"file","file":"posts/tryhackme/phishing_analysis/5_the_greenholt_phish.md","x":1460,"y":2320,"width":660,"height":160}
+	],
+	"edges":[
+		{"id":"16c866939da8181f","fromNode":"9172ea957902a2d7","fromSide":"right","toNode":"d1057f261fe1804c","toSide":"left"},
+		{"id":"d6ff10af9e244021","fromNode":"d1057f261fe1804c","fromSide":"right","toNode":"3e4a4fb6f904bd4b","toSide":"top"},
+		{"id":"2839f47c4d42c194","fromNode":"3e4a4fb6f904bd4b","fromSide":"bottom","toNode":"45807cf25b217722","toSide":"top","toEnd":"none"},
+		{"id":"e3c0880183ba93e6","fromNode":"45807cf25b217722","fromSide":"top","toNode":"d4cc1282063a4d6d","toSide":"bottom","toEnd":"none"},
+		{"id":"fa108b2610a5f15f","fromNode":"9172ea957902a2d7","fromSide":"right","toNode":"6af30038f3cca9d5","toSide":"left"},
+		{"id":"0d5716925416f2b5","fromNode":"63d2ba8b5ddf7183","fromSide":"bottom","toNode":"59233821790d6445","toSide":"top","toEnd":"none"},
+		{"id":"b536baaa7c857d67","fromNode":"59233821790d6445","fromSide":"top","toNode":"936c02d60cbf67e0","toSide":"bottom","toEnd":"none"},
+		{"id":"11b69c88f1798844","fromNode":"936c02d60cbf67e0","fromSide":"bottom","toNode":"4aad1292e994db79","toSide":"top","toEnd":"none"},
+		{"id":"ad54171436562f47","fromNode":"4aad1292e994db79","fromSide":"bottom","toNode":"ef0d10909046506e","toSide":"top","toEnd":"none"},
+		{"id":"3aea050b9fe4f932","fromNode":"ef0d10909046506e","fromSide":"top","toNode":"099eaf898f370387","toSide":"bottom","toEnd":"none"},
+		{"id":"262bc389624ffaad","fromNode":"6af30038f3cca9d5","fromSide":"right","toNode":"63d2ba8b5ddf7183","toSide":"top"},
+		{"id":"0e0e92517cae4e2a","fromNode":"0e1371529e41ccce","fromSide":"right","toNode":"89f1c9f4dcf693b8","toSide":"left"},
+		{"id":"715fa175a401e0fb","fromNode":"89f1c9f4dcf693b8","fromSide":"right","toNode":"728a3ff94169cc17","toSide":"left"},
+		{"id":"0b6acd8794a915d3","fromNode":"728a3ff94169cc17","fromSide":"right","toNode":"2d3138b4e89f35dd","toSide":"top"}
+	]
+}

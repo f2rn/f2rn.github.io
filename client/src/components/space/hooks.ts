@@ -1,21 +1,15 @@
 import * as React from 'react';
 
-import type { StarGroup } from './type';
+import type { MapStar } from './type';
 
 /** 어떤 글(별)이 선택되어 있는지 관리합니다. */
-const useSelectedPost = (groups: StarGroup[]) => {
-  const all = groups.flatMap((group) =>
-    group.posts.map((post) => ({ post, label: group.label })),
-  );
+const useSelectedPost = (stars: MapStar[]) => {
+  const latest = [...stars].sort((a, b) => b.date.localeCompare(a.date))[0];
 
-  const latest = [...all].sort((a, b) =>
-    b.post.date.localeCompare(a.post.date),
-  )[0];
+  const [selected, select] = React.useState(latest?.slug ?? '');
+  const current = stars.find((star) => star.slug === selected) ?? latest;
 
-  const [selected, select] = React.useState(latest?.post.slug ?? '');
-  const current = all.find(({ post }) => post.slug === selected) ?? latest;
-
-  return { all, latest, current, select };
+  return { latest, current, select };
 };
 
 export default useSelectedPost;

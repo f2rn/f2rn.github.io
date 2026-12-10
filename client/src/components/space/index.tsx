@@ -2,19 +2,20 @@ import * as React from 'react';
 
 import SpaceMap from './spaceMap';
 import PostPreview from './postPreview';
-import StarGroupView from './starGroupView';
-import ParentView from './parentView';
+import StarPointView from './starPointView';
+
+import LabelView from './labelView';
+import LinkView from './linkView';
 
 import useSelectedPost from './hooks';
-import { toParents } from './parents';
+import { toActive } from './canvas';
 
-import type { StarGroup } from './type';
-import { isSameLabel } from './label';
+import type { SpaceMapData } from './type';
 
-type Props = { groups: StarGroup[] };
+type Props = { map: SpaceMapData };
 
-const Space = ({ groups }: Props) => {
-  const { all, latest, current, select } = useSelectedPost(groups);
+const Space = ({ map }: Props) => {
+  const { latest, current, select } = useSelectedPost(map.stars);
 
   if (!current) {
     return (
@@ -22,30 +23,40 @@ const Space = ({ groups }: Props) => {
     );
   }
 
-  const parents = toParents(groups);
+  const active = toActive(current.id, map);
 
   return (
     <SpaceMap
-      // 상위 폴더 글자도 끌어서 볼 수 있도록 이동 범위에 포함합니다.
+      // 폴더 글자도 끌어서 볼 수 있도록 이동 범위에 포함합니다.
       points={[
-        ...all.map(({ post }) => post),
-        ...parents.map(({ x, y, width }) => ({ x: x - width, y })),
+        ...map.stars,
+        ...map.labels.flatMap(({ x, y, halfWidth }) => [
+          { x: x - halfWidth, y },
+          { x: x + halfWidth, y },
+        ]),
       ]}
-      focus={latest.post}
-      preview={<PostPreview post={current.post} label={current.label} />}
+      focus={latest}
+      preview={<PostPreview post={current} label={current.label} />}
     >
-      {parents.map((node) => (
-        <ParentView key={node.path} node={node} />
-      ))}
-      {groups.map((group, index) => (
-        <StarGroupView
-          key={group.key}
-          group={group}
-          highlight={isSameLabel(current, group.posts)}
-          selectedSlug={current.post.slug}
-          onSelect={select}
+      <LinkView links={map.links} active={active.links} />
+      {map.labels.map((label) => (
+        <LabelView
+          key={label.id}
+          label={label}
+          highlight={active.items.has(label.id)}
         />
       ))}
+      <ul>
+        {map.stars.map((star) => (
+          <StarPointView
+            key={star.id}
+            post={star}
+            active={star.id === current.id}
+            highlight={active.items.has(star.id)}
+            onSelect={select}
+          />
+        ))}
+      </ul>
     </SpaceMap>
   );
 };
