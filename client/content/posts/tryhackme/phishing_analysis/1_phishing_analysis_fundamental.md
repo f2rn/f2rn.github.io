@@ -1,8 +1,6 @@
 ---
-slug: tryhackme-phishing-analysis-fundamental
-x: -300
-y: -200
-title: <tryhackme> Phishing Analysis Fundamental
+slug: phishing-analysis-fundamental
+title: Phishing Analysis Fundamental
 description: tryhackme Phishing Analysis Fundamental 문제 풀이
 date: 2026-11-29
 tags:
@@ -129,7 +127,7 @@ cover: Phishing Analysis
 
 > 1. 실습 파일: 바탕화면 `Email Samples` 폴더의 **`email1.eml`**
 
-![](attachments/IMG-20261128160827661.png)
+![](attachments/IMG-20261209115218351.png)
 
 | 번호 | 필드         | 의미                             |
 | ---- | ------------ | -------------------------------- |
@@ -141,15 +139,15 @@ cover: Phishing Analysis
 
 > 2. 원본 메시지 보기 (Message Source)
 
-![](attachments/IMG-20261128160915918.png)
+![](attachments/IMG-20261209115218352.png)
 
 - 결과
 
-![](attachments/IMG-20261128160957839.png)
+![](attachments/IMG-20261209115218353.png)
 
 - 실제 결과
 
-![](attachments/IMG-20261128161033810.png)
+![](attachments/IMG-20261209115218356.png)
 
 ## c. 문제
 
@@ -180,7 +178,7 @@ cover: Phishing Analysis
 
 `email1.eml`처럼 이미지가 차단되어 보이지 않아도, **소스에서는 HTML 구조를 확인**할 수 있습니다.
 
-![](attachments/IMG-20261128161517570.png)
+![](attachments/IMG-20261209115218362.png)
 
 ## b. 첨부파일 분석
 
@@ -192,7 +190,7 @@ cover: Phishing Analysis
 | **Content-Disposition**       | 첨부파일 여부와 **파일 이름** | `attachment; filename="..."` |
 | **Content-Transfer-Encoding** | 인코딩 방식                   | `base64`                     |
 
-![](attachments/IMG-20261128161617904.png)
+![](attachments/IMG-20261209115218365.png)
 
 ## d. 첨부파일 복원 순서
 
@@ -208,7 +206,7 @@ cover: Phishing Analysis
 
 - A: application/pdf
 
-![](attachments/IMG-20261128161853515.png)
+![](attachments/IMG-20261209115218367.png)
 
 #### Q. What is the name of the attachment from the previous question?
 
@@ -220,7 +218,7 @@ cover: Phishing Analysis
 
 https://www.apivoid.com/tools/base64-to-pdf/ 사이트를 활용, content 내용(점선 사이의 내용)을 pdf로 변환하여 flag를 얻음
 
-![](attachments/IMG-20261128162657675.png)
+![](attachments/IMG-20261209115218401.png)
 
 # 5. 악성 이메일 유형과 피싱 분석
 
@@ -259,9 +257,9 @@ https://www.apivoid.com/tools/base64-to-pdf/ 사이트를 활용, content 내용
 
 ## d. 문제
 
-![](attachments/IMG-20261128163630876.png)
+![](attachments/IMG-20261209115218402.png)
 
-![](attachments/IMG-20261128163903417.png)
+![](attachments/IMG-20261209115218403.png)
 
 #### Q. Which reputable organization is being spoofed in this phishing attempt?
 

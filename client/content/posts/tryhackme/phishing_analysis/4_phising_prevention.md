@@ -1,8 +1,6 @@
 ---
-slug: tryhackme-phishing-prevention
-x: 240
-y: -50
-title: <tryhackme> Phishing Prevention
+slug: phishing-prevention
+title: Phishing Prevention
 description: tryhackme Phishing Prevention 문제 풀이
 date: 2026-11-29
 tags:
@@ -37,7 +35,7 @@ cover: Phishing Analysis
 
 ## a. SPF 과정
 
-![](attachments/IMG-20261129134815260.png)
+![](attachments/IMG-20261209115218484.png)
 
 ## b. SPF 검증 결과
 
@@ -77,7 +75,7 @@ v=spf1   ip4:127.0.0.1   include:_spf.google.com   -all
 
 - DNS 레코드를 시각적으로 확인할 수 있습니다.
 
-![](attachments/IMG-20261129135525034.png)
+![](attachments/IMG-20261209115218484-1.png)
 
 메인 레코드에는 IP 주소가 명시적으로 표시되어 있지 않지만, 세 개의 도메인이 나열되어 있는 것을 확인하실 수 있습니다. 이 경우, 해당 도메인에서 승인된 모든 IP 주소는 합법적인 발신자로 인식됩니다.
 
@@ -101,7 +99,7 @@ tryhackme.com의 SPF
 
 Google Admin Toolbox의 Messageheader 기능을 사용하면 이메일의 전체 헤더를 통해 전달 세부 정보를 분석할 수 있습니다.
 
-![](attachments/IMG-20261129140239503.png)
+![](attachments/IMG-20261209115218485.png)
 
 예시
 
@@ -127,7 +125,7 @@ SPF 레코드가 ‘SoftFail’로 표시되고 IP가 ‘Unknown!’으로 나�
 
 ## a. DKIM 과정
 
-![](attachments/IMG-20261129140758864.png)
+![](attachments/IMG-20261209115218486.png)
 
 ## b. DKIM Records
 
@@ -155,7 +153,7 @@ DKIM에 대해 더 자세히 알아보고 싶다면 Dmarcian에서 제공하는 
 >
 > 이는 서명이 유효하지 않거나, DNS 레코드가 누락되었거나 잘못되었거나, 중계 서버에서 수정을 가했거나, DKIM 설정에 오류가 있기 때문일 수 있습니다.
 
-![](attachments/IMG-20261129141253203.png)
+![](attachments/IMG-20261209115218487.png)
 
 ## d. 문제
 
@@ -173,7 +171,7 @@ DKIM에 대해 더 자세히 알아보고 싶다면 Dmarcian에서 제공하는 
 
 > **DMARC(Domain-based Message Authentication, Reporting, and Conformance)** 는 SPF·DKIM 결과가 **사용자에게 보이는 From 도메인과 일치하는지** 확인하고, 실패한 메일의 처리 정책과 보고 방법을 알려 주는 방식입니다.
 
-![](attachments/IMG-20261129141644539.png)
+![](attachments/IMG-20261209115218487-1.png)
 
 정렬모드
 
@@ -214,7 +212,7 @@ v=DMARC1; p=quarantine; adkim=r; aspf=r; rua=mailto:dmarc@example.com
 
 > dmarcian이 제공하는 또 다른 훌륭한 [도구]([dmarcian Domain Checker](https://dmarcian.com/domain-checker/))로, DMARC, SPF, DKIM 레코드를 검사하여 문제를 파악
 
-![](attachments/IMG-20261129142205843.png)
+![](attachments/IMG-20261209115218488.png)
 
 예시: `microsoft.com`
 
@@ -265,7 +263,7 @@ v=DMARC1; p=quarantine; adkim=r; aspf=r; rua=mailto:dmarc@example.com
 
 - A: `smtp.response.code`
 
-![](attachments/IMG-20261129144003000.png)
+![](attachments/IMG-20261209115218490.png)
 
 #### Q. How many packets in the capture contain the SMTP response code `220 Service ready`?
 
@@ -273,13 +271,13 @@ v=DMARC1; p=quarantine; adkim=r; aspf=r; rua=mailto:dmarc@example.com
 
 - A: 19
 
-![](attachments/IMG-20261129144233281.png)
+![](attachments/IMG-20261209115218493.png)
 
 #### Q. One SMTP response indicates that an email was blocked by `spamhaus.org`. What response code did the server return?
 
 - A: 553
 
-![](attachments/IMG-20261129144622959.png)
+![](attachments/IMG-20261209115218502.png)
 
 #### Q. Based on the packet from the previous question, what is the full `Response code:` message?
 
@@ -287,7 +285,7 @@ v=DMARC1; p=quarantine; adkim=r; aspf=r; rua=mailto:dmarc@example.com
 
 - A: Requested action not taken: mailbox name not allowed (553)
 
-![](attachments/IMG-20261129144906030.png)
+![](attachments/IMG-20261209115218504.png)
 
 #### Q. Search for response code `552`. How many messages were blocked for presenting potential security issues?
 
@@ -295,7 +293,7 @@ v=DMARC1; p=quarantine; adkim=r; aspf=r; rua=mailto:dmarc@example.com
 
 - A: 6
 
-![](attachments/IMG-20261129145005280.png)
+![](attachments/IMG-20261209115218505.png)
 
 ---
 
@@ -309,13 +307,13 @@ v=DMARC1; p=quarantine; adkim=r; aspf=r; rua=mailto:dmarc@example.com
 
 - A: 512
 
-![](attachments/IMG-20261129145459436.png)
+![](attachments/IMG-20261209115218507.png)
 
 #### Q. What is the name of the attachment in packet `270`?
 
 - A: document.zip
 
-![](attachments/IMG-20261129145858818.png)
+![](attachments/IMG-20261209115218511.png)
 
 #### Q. According to the message in packet `270`, which Host IP address is not responding, making the message undeliverable?
 
@@ -323,7 +321,7 @@ v=DMARC1; p=quarantine; adkim=r; aspf=r; rua=mailto:dmarc@example.com
 
 - A: 212.253.25.152
 
-![](attachments/IMG-20261129150126130.png)
+![](attachments/IMG-20261209115218513.png)
 
 #### Q. By filtering for `imf`, which email client was used to send the message containing the attachment `attachment.scr`?
 
@@ -331,7 +329,7 @@ v=DMARC1; p=quarantine; adkim=r; aspf=r; rua=mailto:dmarc@example.com
 
 - A: Microsoft Outlook Express 6.00.2600.0000
 
-![](attachments/IMG-20261129151154847.png)
+![](attachments/IMG-20261209115218515.png)
 
 `X-Mailer`: 그 메일을 작성해 보낸 프로그램의 이름을 적는 헤더
 
@@ -341,7 +339,7 @@ v=DMARC1; p=quarantine; adkim=r; aspf=r; rua=mailto:dmarc@example.com
 
 - base64
 
-![](attachments/IMG-20261129151342984.png)
+![](attachments/IMG-20261209115218516.png)
 
 ---
 

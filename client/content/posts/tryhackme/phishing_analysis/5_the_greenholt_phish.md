@@ -1,8 +1,6 @@
 ---
-slug: tryhackme-the-greenholt-phish
-x: 350
-y: 50
-title: <tryhackme> The greenholt Phish
+slug: the-greenholt-phish
+title: The greenholt Phish
 description: tryhackme The greenholt Phish 문제 풀이
 date: 2026-12-02
 tags:
@@ -76,7 +74,7 @@ Greenholt PLC의 영업 임원이 거래처에서 온 것으로 보이는 의심
 
 - A: 192.119.71.157
 
-![](attachments/IMG-20261202132744699.png)
+![](attachments/IMG-20261209115218517.png)
 
 헤더에서 `X-Originating-IP`를 찾습니다. 있으면 그 값이 발신 IP입니다. 주어진 소스에서는 두 개의 X-Originating-IP가 존재, 그 중 가장 아래에 있는 `X-Originating-IP`가 가장 오래된 발신지이므로 밑에 있는 IP가 정답
 
@@ -88,7 +86,7 @@ Greenholt PLC의 영업 임원이 거래처에서 온 것으로 보이는 의심
 
 - A: HostPapa
 
-![](attachments/IMG-20261202133648291.png)
+![](attachments/IMG-20261209115218518.png)
 
 랩환경에서 whois 명령어가 먹히지 않아서 `https://www.whois.com/whois/192.119.71.157`의 주소에 들어가서 확인
 
@@ -98,7 +96,7 @@ Greenholt PLC의 영업 임원이 거래처에서 온 것으로 보이는 의심
 
 - A: `v=spf1 include:spf.protection.outlook.com -all`
 
-![](attachments/IMG-20261202134107025.png)
+![](attachments/IMG-20261209115218519.png)
 
 문제에서 제시한 대로 Return-Path의 도메인을 `https://dmarcian.com/spf-survey/`에 검색하여 SPF 레코드를 확인한다.
 
@@ -106,7 +104,7 @@ Greenholt PLC의 영업 임원이 거래처에서 온 것으로 보이는 의심
 
 > 이메일 헤더에서 확인된 Return-Path 도메인에 대해 DMARC 조회를 수행하십시오. 이 도메인의 전체 DMARC 레코드는 무엇입니까?
 
-![](attachments/IMG-20261202134413751.png)
+![](attachments/IMG-20261209115218520.png)
 
 문제에서 제시한 대로 Return-Path의 도메인을 `https://dmarcian.com/dmarc-inspector/`에 검색하여 DMARC 레코드를 확인한다.
 
@@ -116,7 +114,7 @@ Greenholt PLC의 영업 임원이 거래처에서 온 것으로 보이는 의심
 
 - A: `SWT_#09674321____PDF__.CAB`
 
-![](attachments/IMG-20261202134558921.png)
+![](attachments/IMG-20261209115218520-1.png)
 
 #### Q. Download the attachment to your virtual environment. Using the `sha256sum` command, what is the `SHA256` hash of the file?
 
@@ -124,7 +122,7 @@ Greenholt PLC의 영업 임원이 거래처에서 온 것으로 보이는 의심
 
 - A: `2e91c533615a9bb8929ac4bb76707b2444597ce063d84a4b33525e25074fff3f`
 
-![](attachments/IMG-20261202141702452.png)
+![](attachments/IMG-20261209115218521.png)
 
 - 첨부받은 파일을 다운로드 받고 sha256sum 명령어를 활용, 해시값을 구함
 
@@ -136,7 +134,7 @@ What is the attachment's file size in `KB` (e.g., `122.31 KB`)?
 
 - A: 400.26 KB
 
-![](attachments/IMG-20261202141855073.png)
+![](attachments/IMG-20261209115218523.png)
 
 #### Q. Continue your research on the file. What is the actual file type of the attachment?
 
@@ -144,4 +142,4 @@ What is the attachment's file size in `KB` (e.g., `122.31 KB`)?
 
 - A: rar
 
-![](attachments/IMG-20261202142104075.png)
+![](attachments/IMG-20261209115218523-1.png)

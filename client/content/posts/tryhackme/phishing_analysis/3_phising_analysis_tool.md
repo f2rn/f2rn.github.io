@@ -1,8 +1,6 @@
 ---
-slug: tryhackme-phishing-analysis-tool
-x: 130
-y: 90
-title: <tryhackme> Phishing Analysis Tool
+slug: phishing-analysis-tool
+title: Phishing Analysis Tool
 description: tryhackme Phishing Analysis Tool 문제 풀이
 date: 2026-11-29
 tags:
@@ -58,25 +56,25 @@ cover: Phishing Analysis
 
 [Messageheader](https://toolbox.googleapps.com/apps/messageheader/analyzeheader)
 
-![](attachments/IMG-20261128200133969.png)
+![](attachments/IMG-20261209115218435.png)
 
 [Message Header Analyzer](https://mha.azurewebsites.net/)
 
-![](attachments/IMG-20261128200217289.png)
+![](attachments/IMG-20261209115218436.png)
 
 ## b. IP 및 URL 분석
 
 [IPinfo](https://ipinfo.io/)
 
-![](attachments/IMG-20261128200320008.png)
+![](attachments/IMG-20261209115218437.png)
 
 [URLScan.io](https://urlscan.io/)
 
-![](attachments/IMG-20261128200344494.png)
+![](attachments/IMG-20261209115218438.png)
 
 [IP & Domain Reputation Center](https://talosintelligence.com/reputation_center/)
 
-![](attachments/IMG-20261128200414458.png)
+![](attachments/IMG-20261209115218439.png)
 
 ## c. 문제
 
@@ -92,30 +90,30 @@ cover: Phishing Analysis
 
 > 1. 링크를 마우스 오른쪽 버튼으로 클릭한 다음 ‘링크 주소 복사’를 선택하는 것만큼 간단할 수 있습니다. 이렇게 하면 실제로 해당 링크를 따라 목적지 페이지로 이동하지 않고도 URL을 안전하게 확인할 수 있습니다.
 
-![](attachments/IMG-20261128201142308.png)
+![](attachments/IMG-20261209115218441.png)
 
 > 2. URL 추출 도구
 
 [URL extraction tool](https://www.convertcsv.com/url-extractor.htm)
 [CyberChef](<https://gchq.github.io/CyberChef/#recipe=Extract_URLs(false,false,false)>)
 
-![](attachments/IMG-20261128201250904.png)
+![](attachments/IMG-20261209115218441-1.png)
 
 ## b. 첨부파일
 
 > 1.  실험실용 컴퓨터나 샌드박스 같은 통제된 환경에서만 다운로드해야 함. 파일 확보 후 리눅스 환경에서 sha256sum 명령어와 같은 도구를 사용하여 해시 값을 생성한 뒤, 이를 바탕으로 추가 분석 및 평판 검사를 수행
 
-![](attachments/IMG-20261128201427777.png)
+![](attachments/IMG-20261209115218443.png)
 
 > 2. 해시 값을 확보했다면, 여러 사이트에서 첨부 파일을 안전하게 분석할 수 있습니다.
 
 해시값 분석:  [IP & Domain Reputation Center](https://talosintelligence.com/reputation_center/)
 
-![](attachments/IMG-20261128201540649.png)
+![](attachments/IMG-20261209115218443-1.png)
 
 [VirusTotal](https://www.virustotal.com/gui/) 은 분석가들이 수십 개의 보안 업체에서 제공하는 데이터를 활용해 파일, URL, IP 주소 및 도메인의 평판을 확인할 수 있게 해주는 널리 사용되는 도구입니다.
 
-![](attachments/IMG-20261128201652165.png)
+![](attachments/IMG-20261209115218446.png)
 
 ## c. 문제
 
@@ -135,19 +133,19 @@ cover: Phishing Analysis
 
 분석가가 의심스러운 파일과 URL을 안전하게 실행하고 실시간으로 관찰할 수 있게 해주는 대화형 악성코드 샌드박스
 
-![](attachments/IMG-20261128202022983.png)
+![](attachments/IMG-20261209115218447.png)
 
 [Hybrid Analysis](https://hybrid-analysis.com/)
 
 무료 악성코드 분석 샌드박스입니다. 이 도구는 시스템 변경 사항, 네트워크 활동, 침해 지표(IoC) 등을 포함하여 파일의 동작에 대한 상세한 정보를 제공함으로써, 분석가가 악성 파일의 잠재적 영향을 더 잘 이해할 수 있도록 돕습니다.
 
-![655](attachments/IMG-20261128202153615.png)
+![655](attachments/IMG-20261209115218454.png)
 
 [JOESandbox](https://www.joesandbox.com/)
 
 이 도구는 의심스러운 파일과 URL에 대해 정적 분석과 동적 분석을 모두 수행합니다. 또한 행동 양상, 침해 지표, 위협 분류를 강조하여 보여주는 포괄적인 보고서를 생성합니다.
 
-![](attachments/IMG-20261128202253154.png)
+![](attachments/IMG-20261209115218467.png)
 
 # 6. Using Phishing Tool
 
@@ -159,23 +157,23 @@ cover: Phishing Analysis
 
 PhishTool에 이메일을 업로드하면, 두 번째 과제에서 다뤘던 유용한 정보들을 다수 확인할 수 있습니다. 도구 오른쪽에는 수신함에서 볼 수 있는 것과 유사한 렌더링된 HTML 보기, 원본 HTML, 그리고 메시지 소스도 표시됩니다.
 
-![](attachments/IMG-20261128202534211.png)
+![](attachments/IMG-20261209115218468.png)
 
 ## c. 추가 분석
 
 PhishTool 상단의 탭을 탐색하면 인증 결과, 전송 경로, 포함된 URL 등 이메일의 주요 구성 요소를 분석할 수 있습니다. 이메일에 첨부 파일이 포함된 경우, 플랫폼 내에서 직접 해당 파일을 검토하고 분석할 수 있어 한 곳에서 메시지에 대한 포괄적인 정보를 확인할 수 있습니다.
 
-![](attachments/IMG-20261128202618162.png)
+![](attachments/IMG-20261209115218469.png)
 
 PhishTool의 두드러진 기능 중 하나는 VirusTotal과의 연동으로, 이를 통해 도구를 벗어나지 않고도 평판 및 탐지 결과를 확인할 수 있습니다. 이러한 원활한 연동을 통해 외부 정보를 워크플로우에 직접 반영함으로써 조사 속도를 높일 수 있습니다.
 
-![](attachments/IMG-20261128202654614.png)
+![](attachments/IMG-20261209115218471.png)
 
 ## d. 사건 해결
 
 분석이 완료되면 PhishTool을 통해 조사 결과를 공식적으로 문서화할 수 있습니다.
 
-![](attachments/IMG-20261128202729882.png)
+![](attachments/IMG-20261209115218472.png)
 
 ## e. 문제
 
@@ -210,7 +208,7 @@ PhishTool의 두드러진 기능 중 하나는 VirusTotal과의 연동으로, �
 
 ## e. 문제
 
-![305](attachments/IMG-20261128203327452.png)
+![305](attachments/IMG-20261209115218473.png)
 
 #### Q. What reputable brand is this email tailored to impersonate?
 
@@ -224,7 +222,7 @@ PhishTool의 두드러진 기능 중 하나는 VirusTotal과의 연동으로, �
 
 - A: 10.197.37.234
 
-![](attachments/IMG-20261128203512625.png)
+![](attachments/IMG-20261209115218475.png)
 
 #### Q. Check out the `Return-Path` field in the message source. What would you consider a domain of interest based on this field?
 
@@ -234,7 +232,7 @@ PhishTool의 두드러진 기능 중 하나는 VirusTotal과의 연동으로, �
 
 - A:`https://t.co/yuxfZm8KPg?amp=3D1`
 
-![](attachments/IMG-20261128204035208.png)
+![](attachments/IMG-20261209115218477.png)
 
 # 8. Update Payment Details
 
@@ -262,7 +260,7 @@ PhishTool의 두드러진 기능 중 하나는 VirusTotal과의 연동으로, �
 
 - A: Suspicious activity (상단 참조)
 
-![](attachments/IMG-20261128205428670.png)
+![](attachments/IMG-20261209115218478.png)
 
 #### Q. What is the name of the malicious PDF attachment?
 
@@ -270,13 +268,13 @@ PhishTool의 두드러진 기능 중 하나는 VirusTotal과의 연동으로, �
 
 - A: Payment-updateid.pdf
 
-![](attachments/IMG-20261128205455050.png)
+![](attachments/IMG-20261209115218478-1.png)
 
 #### Q. What is the MD5 hash of the PDF file from Q2?
 
 - A: 4a2775eae2ebef41901a3f08d3b857c8
 
-![](attachments/IMG-20261128205555512.png)
+![](attachments/IMG-20261209115218479.png)
 
 #### Q. The PDF attachment contains a malicious URL. What URL is shown in the Processes tab on the right?
 
@@ -284,7 +282,7 @@ PhishTool의 두드러진 기능 중 하나는 VirusTotal과의 연동으로, �
 
 - A: `https://lihi1.com/JqdmJ`
 
-![](attachments/IMG-20261128205730551.png)
+![](attachments/IMG-20261209115218479-1.png)
 
 #### Q. Navigate to the Connections (or DNS Requests) tab. Which IP does the domain from Q4 resolve to?
 
@@ -292,7 +290,7 @@ PhishTool의 두드러진 기능 중 하나는 VirusTotal과의 연동으로, �
 
 - A: 35.244.149.249
 
-![](attachments/IMG-20261128210805693.png)
+![](attachments/IMG-20261209115218480.png)
 
 # 9. Excel Executable
 
@@ -308,7 +306,7 @@ PhishTool의 두드러진 기능 중 하나는 VirusTotal과의 연동으로, �
 
 - A: EXCEL.EXE
 
-![](attachments/IMG-20261129132406537.png)
+![](attachments/IMG-20261209115218481.png)
 
 #### Q. What suspicious process is created after the attachment is launched?
 
@@ -322,7 +320,7 @@ PhishTool의 두드러진 기능 중 하나는 VirusTotal과의 연동으로, �
 
 - A: C:\Program Files\Common Files\Microsoft Shared\EQUATION\EQNEDT32.EXE"
 
-![](attachments/IMG-20261129132725240.png)
+![](attachments/IMG-20261209115218481-1.png)
 
 #### Q. What vulnerability (CVE ID) does this malicious file attempt to exploit?
 
@@ -336,7 +334,7 @@ PhishTool의 두드러진 기능 중 하나는 VirusTotal과의 연동으로, �
 
 - A: biz9holdings.com
 
-![](attachments/IMG-20261129133220174.png)
+![](attachments/IMG-20261209115218482.png)
 
 #### Q. What network threat is associated with the download?
 
@@ -344,6 +342,6 @@ PhishTool의 두드러진 기능 중 하나는 VirusTotal과의 연동으로, �
 
 - A: ET INFO Suspicious GET Request with Possible COVID-19 URI M1
 
-![](attachments/IMG-20261129133403356.png)
+![](attachments/IMG-20261209115218483.png)
 
 URI에 COVID 관련 네트워크 요청이 있었기 때문에

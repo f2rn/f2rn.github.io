@@ -1,8 +1,6 @@
 ---
-slug: tryhackme-pyramid-of-pain
-x: -300
-y: 200
-title: <tryhackme> Pyramid of Pain
+slug: pyramid-of-pain
+title: Pyramid of Pain
 description: tryhackme Pyramid of Pain 문제 풀이
 date: 2026-11-27
 tags:

@@ -1,8 +1,6 @@
 ---
-slug: tryhackme-mitre
-x: -200
-y: 150
-title: <tryhackme> MITRE
+slug: mitre
+title: MITRE
 description: tryhackme MITRE 문제 풀이
 date: 2026-11-27
 tags: ['soc', 'tryhackme', 'MITRE']

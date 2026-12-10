@@ -1,8 +1,6 @@
 ---
-slug: tryhackme-snapped-fishing-line
-x: 460
-y: -90
-title: <tryhackme> Snapped Fishing Line
+slug: snapped-fishing-line
+title: Snapped Fishing Line
 description: tryhackme Snapped Fishing Line 문제 풀이
 date: 2026-12-02
 tags:
@@ -35,7 +33,7 @@ SwiftSpend Financial 사의 IT 부서 직원 입장에서, 여러 부서 직원�
 
 - A: William McClean
 
-![](attachments/IMG-20261202143901251.png)
+![](attachments/IMG-20261209115218524.png)
 
 Quote for Services Rendered 이메일 파일을 열어 직접 확인
 
@@ -51,9 +49,9 @@ Quote for Services Rendered 이메일 파일을 열어 직접 확인
 
 - A: `kennaroads.buzz`
 
-![](attachments/IMG-20261202145349120.png)
+![](attachments/IMG-20261209115218529.png)
 
-![](attachments/IMG-20261202145313533.png)
+![](attachments/IMG-20261209115218527.png)
 
 첨부파일을 찾기 위해 Content 키워드로 검색하여 탐색, 마지막 줄에 아래와 같은 내용이 띄워짐
 해당 문자열이 base64로 인코딩되어 있기 때문에 디코딩을 실행
@@ -62,7 +60,7 @@ Quote for Services Rendered 이메일 파일을 열어 직접 확인
 
 > 가상 머신의 웹 브라우저에서 첨부 파일을 열어보세요. 로그인 페이지가 어떤 회사를 사칭하고 있나요?
 
-![408](attachments/IMG-20261202151519894.png)
+![408](attachments/IMG-20261209115218530.png)
 
 base64로 디코딩한 리다이렉트 주소를 직접 탐색
 
@@ -72,7 +70,7 @@ base64로 디코딩한 리다이렉트 주소를 직접 탐색
 
 > 공격자가 같은 웹사이트에 노출된 파일을 남겨두었는지 확인해 봅시다. /data 디렉터리로 이동하세요. 아카이브 파일의 이름은 무엇입니까?
 
-![504](attachments/IMG-20261202151936646.png)
+![504](attachments/IMG-20261209115218531.png)
 
 `http://kennaroads.buzz/data`에 접속, 디렉터리 리스팅을 볼 수 있다.
 
@@ -82,7 +80,7 @@ base64로 디코딩한 리다이렉트 주소를 직접 탐색
 
 - A: ba3c15267393419eb08c7b2652b8b6b39b406ef300ae8a18fee4d16b19ac9686
 
-![](attachments/IMG-20261202152832061.png)
+![](attachments/IMG-20261209115218532.png)
 
 #### Q. Investigate the file hash from the previous question using [VirusTotal](https://www.virustotal.com/gui/home/search). Aside from **phishing**, what other threat category is assigned to the `ZIP` archive?
 
@@ -90,7 +88,7 @@ base64로 디코딩한 리다이렉트 주소를 직접 탐색
 
 - A: trojan
 
-![](attachments/IMG-20261202153430058.png)
+![](attachments/IMG-20261209115218533.png)
 
 #### Q. Review the VirusTotal Details page for the phishing kit. How many files are contained within the archive?
 
@@ -98,7 +96,7 @@ base64로 디코딩한 리다이렉트 주소를 직접 탐색
 
 - A: 49
 
-![](attachments/IMG-20261202153659427.png)
+![](attachments/IMG-20261209115218533-1.png)
 
 #### Q. Let’s see if the attacker has exposed any captured credentials. Navigate to the `/data/Update365/` directory and investigate the log file. What is the email address of the user who submitted their credentials more than once?
 
@@ -106,7 +104,7 @@ base64로 디코딩한 리다이렉트 주소를 직접 탐색
 
 - A: `michael.ascot@swiftspend.finance`
 
-![](attachments/IMG-20261202154345785.png)
+![](attachments/IMG-20261209115218534.png)
 
 `http://kennaroads.buzz/data/Update365/log.txt` 확인
 
@@ -142,8 +140,8 @@ header("Location: retry.php?$url&email=$email&error=2"); - 다시 시도 페이�
 
 - A: `THM{pL4y_w1Th_tH3_URL}`
 
-![](attachments/IMG-20261202162034943.png)
+![](attachments/IMG-20261209115218538.png)
 
-![](attachments/IMG-20261202162100189.png)
+![](attachments/IMG-20261209115218539.png)
 
 URL(`http://kennaroads.buzz/data/Update365/office365/flag.txt`)에 접속 base64로 인코딩된 url를 [CyberChef](<https://gchq.github.io/CyberChef/#recipe=From_Base64('A-Za-z0-9%2B/%3D',true,false)Reverse('Character')&ieol=CRLF>)를 활용하여 디코딩 후 정답 제출

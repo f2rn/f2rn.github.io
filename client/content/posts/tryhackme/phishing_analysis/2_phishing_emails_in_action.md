@@ -1,8 +1,6 @@
 ---
-slug: tryhackme-phishing-email-in-action
-x: 20
-y: -70
-title: <tryhackme> Phishing Email in Action
+slug: phishing-email-in-action
+title: Phishing Email in Action
 description: tryhackme Phishing Email in Action 문제 풀이
 date: 2026-11-29
 tags:
@@ -41,7 +39,7 @@ cover: Phishing Analysis
 
 ## b. 헤더 분석
 
-![](attachments/IMG-20261128183413739.png)
+![](attachments/IMG-20261209115218404.png)
 
 | 번호 | 내용                                                                                |
 | ---- | ----------------------------------------------------------------------------------- |
@@ -55,7 +53,7 @@ cover: Phishing Analysis
 
 이 이메일에는 첨부 파일이 없으며, 유일한 상호작용 요소는 ‘주문 취소’ 버튼뿐입니다. 좀 더 자세히 살펴보겠습니다.
 
-![](attachments/IMG-20261128183730207.png)
+![](attachments/IMG-20261209115218405.png)
 
 ## d. 본문에 있는 주문 취소 버튼
 
@@ -63,7 +61,7 @@ cover: Phishing Analysis
 
 ‘주문 취소’ 버튼을 클릭하면 단축된 URL로 이동합니다. 공격자가 URL 단축 서비스를 사용하고 있기 때문에 최종 목적지가 숨겨져 있어, 한눈에 해당 페이지가 어디로 연결되는지 확인하기 어렵습니다.
 
-![](attachments/IMG-20261128183930422.png)
+![](attachments/IMG-20261209115218409.png)
 
 - [WhereGoes](https://wheregoes.com/) 같은 도구를 쓰면 목적지에 **직접 접속하지 않고** 단축 URL을 추적할 수 있음
 
@@ -87,7 +85,7 @@ cover: Phishing Analysis
 
 ## a. 헤더 분석
 
-![](attachments/IMG-20261128184327010.png)
+![](attachments/IMG-20261209115218412.png)
 
 | 번호 | 내용                                                                                                                            |
 | ---- | ------------------------------------------------------------------------------------------------------------------------------- |
@@ -126,7 +124,7 @@ cover: Phishing Analysis
 
 ## a. 헤더 분석
 
-![](attachments/IMG-20261128191845901.png)
+![](attachments/IMG-20261209115218413.png)
 
 | 번호 | 항목                          | 설명                                                 |
 | ---- | ----------------------------- | ---------------------------------------------------- |
@@ -140,7 +138,7 @@ cover: Phishing Analysis
 
 - 버튼 클릭 → 가짜 OneDrive 페이지 → 가짜 Adobe 사이트 → 가짜 로그인 페이지(계정 정보 탈취)
 
-![](attachments/IMG-20261128192442782.png)
+![](attachments/IMG-20261209115218415.png)
 
 ## c. 로그인
 
@@ -150,7 +148,7 @@ cover: Phishing Analysis
 
 > 즉, 가짜 페이지는 로그인시켜 주는 척하며 계정 정보를 훔치며, 오타가 없어도 안심하면 안 됩니다.
 
-![](attachments/IMG-20261128192631000.png)
+![](attachments/IMG-20261209115218416.png)
 
 ## d. 문제
 
@@ -164,7 +162,7 @@ cover: Phishing Analysis
 
 ## a. 헤더 분석
 
-![](attachments/IMG-20261128193053906.png)
+![](attachments/IMG-20261209115218419.png)
 
 | 번호 | 항목           | 설명                                                             |
 | ---- | -------------- | ---------------------------------------------------------------- |
@@ -174,7 +172,7 @@ cover: Phishing Analysis
 
 ## b. 이메일 본문 및 첨부 파일 분석
 
-![](attachments/IMG-20261128193252187.png)
+![](attachments/IMG-20261209115218420.png)
 
 #### 공격 흐름
 
@@ -207,7 +205,7 @@ cover: Phishing Analysis
 
 ## a. 헤더 분석
 
-![](attachments/IMG-20261128193859718.png)
+![](attachments/IMG-20261209115218422.png)
 
 | 번호 | 항목           | 설명                                                                                                                          |
 | ---- | -------------- | ----------------------------------------------------------------------------------------------------------------------------- |
@@ -217,7 +215,7 @@ cover: Phishing Analysis
 
 ## b. 첨부파일 분석
 
-![](attachments/IMG-20261128194203116.png)
+![](attachments/IMG-20261209115218423.png)
 
 - **의심 신호:** 메일 본문이 완전히 비어 있고 `.dot` 첨부파일만 있음
 - **유인 방식:** 문서 속 **큰 이미지**를 클릭하면 **피싱 사이트로 이동**
@@ -249,7 +247,7 @@ cover: Phishing Analysis
 
 ## a. 헤더 분석
 
-![](attachments/IMG-20261128194907656.png)
+![](attachments/IMG-20261209115218426.png)
 
 | 번호 | 항목        | 설명                                                                    |
 | ---- | ----------- | ----------------------------------------------------------------------- |
@@ -259,7 +257,7 @@ cover: Phishing Analysis
 
 ## b. 이메일 본문과 첨부파일 분석
 
-![](attachments/IMG-20261128195045205.png)
+![](attachments/IMG-20261209115218428.png)
 
 > 나라와 언어가 서로 맞지 않는 수상한 Excel 문서로, 안의 링크를 누르게 만드는 수법입니다.
 
@@ -267,7 +265,7 @@ cover: Phishing Analysis
 
 > Excel 속 링크를 클릭하면 악성 파일 `regasms.exe`를 다운로드해 실행하려 함
 
-![](attachments/IMG-20261128195220125.png)
+![](attachments/IMG-20261209115218431.png)
 
 - 실행에 성공했다면
 

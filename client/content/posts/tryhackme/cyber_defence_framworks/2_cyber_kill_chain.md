@@ -1,8 +1,6 @@
 ---
-slug: tryhackme-cyber-kill-chain
-x: -150
-y: 0
-title: <tryhackme> Cyber Kill Chain
+slug: cyber-kill-chain
+title: Cyber Kill Chain
 description: tryhackme Cyber Kill Chain 문제 풀이
 date: 2026-11-28
 tags:
