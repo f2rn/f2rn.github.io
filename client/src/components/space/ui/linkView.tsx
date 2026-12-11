@@ -10,12 +10,15 @@ const reach = (a: Point, b: Point) =>
   Math.min(220, Math.max(30, Math.hypot(a.x - b.x, a.y - b.y) * 0.4));
 
 // Obsidian 캔버스처럼, 나가는 방향으로 부드럽게 휘어지는 선
-const toPath = ({ from, to, fromSide, toSide }: MapLink) => {
-  const length = reach(from, to);
-  const a = shift(from, fromSide, length);
-  const b = shift(to, toSide, length);
-  return `M ${from.x} ${from.y} C ${a.x} ${a.y}, ${b.x} ${b.y}, ${to.x} ${to.y}`;
-};
+// const toPath = ({ from, to, fromSide, toSide }: MapLink) => {
+//   const length = reach(from, to);
+//   const a = shift(from, fromSide, length);
+//   const b = shift(to, toSide, length);
+//   return `M ${from.x} ${from.y} C ${a.x} ${a.y}, ${b.x} ${b.y}, ${to.x} ${to.y}`;
+// };
+
+const toPath = ({ from, to }: MapLink) =>
+  `M ${from.x} ${from.y} L ${to.x} ${to.y}`;
 
 /** 캔버스의 연결선 전부. 선택한 별자리의 선만 강조합니다. */
 const LinkView = ({ links, active }: Props) => (
