@@ -43,6 +43,11 @@
   .prose-post {
     @apply text-base leading-8;
   }
+
+  .prose-post :is(h1, h2, h3, h4)[id] {
+    scroll-margin-top: 6rem;
+  }
+
   .prose-post h1 {
     @apply mt-12 mb-4 text-3xl text-accent;
   }

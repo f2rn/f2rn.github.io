@@ -9,6 +9,7 @@ import ViewCount from '../../components/viewCount';
 
 import type { PostMeta } from '../../types';
 import { useIncreaseViews } from '../../hooks/useIncreaseViews';
+import Toc from '../../components/toc';
 
 type Data = { markdownRemark: { html: string; frontmatter: PostMeta } };
 
@@ -16,11 +17,13 @@ const PostPage = ({ data, location }: PageProps<Data>) => {
   const { html, frontmatter: post } = data.markdownRemark;
 
   useIncreaseViews(post.slug);
+  const contentRef = React.useRef<HTMLDivElement>(null);
 
   return (
     <Layout pathname={location.pathname}>
       <main className="mx-auto max-w-3xl px-6 pb-20 pt-8">
-        <article>
+        <article className="relative">
+          <Toc key={post.slug} contentRef={contentRef} html={html} />
           <header className="mb-10 flex flex-col gap-3 border-b border-surface-raised pb-8">
             <div className="flex justify-between font-hand text-lg font-bold text-muted">
               <time>{post.date}</time>
@@ -43,6 +46,7 @@ const PostPage = ({ data, location }: PageProps<Data>) => {
           </header>
 
           <div
+            ref={contentRef}
             className="prose-post"
             dangerouslySetInnerHTML={{ __html: html }}
           />
