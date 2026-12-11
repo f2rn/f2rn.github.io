@@ -15,7 +15,7 @@ const Header = ({ pathname }: { pathname: string }) => {
   const [open, setOpen] = React.useState(false);
 
   return (
-    <header className="mx-auto w-full flex max-w-page flex-wrap items-center justify-between gap-4 p-5 md:px-12 md:py-7">
+    <header className="mx-auto w-full flex max-w-page flex-wrap items-center justify-between gap-4 p-5 md:px-12 md:py-5">
       <Link
         to="/"
         aria-label="홈"
