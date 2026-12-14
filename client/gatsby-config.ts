@@ -4,9 +4,11 @@ const config: GatsbyConfig = {
   siteMetadata: {
     title: 'f2rn — Tech Blog',
     description: '오늘의 기록, 차곡차곡',
+    siteUrl: 'https://f2rn.github.io',
   },
   plugins: [
     'gatsby-plugin-postcss',
+    'gatsby-plugin-sitemap',
     {
       resolve: 'gatsby-source-filesystem',
       options: { name: 'posts', path: `${__dirname}/content/posts` },
