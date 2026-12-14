@@ -26,8 +26,6 @@ cover: docker란?
 
 ![346](attachments/IMG-20261210120100558.gif)
 
-<img src="/attachments/IMG-20261210120100558.gif" alt="docker Architecture">
-
 이미지 출처: https://www.linkedin.com/posts/sina-riyahi_docker-architecture-docker-is-an-indispensable-share-7385307491208704000-2djZ/
 
 > 용어 정리
