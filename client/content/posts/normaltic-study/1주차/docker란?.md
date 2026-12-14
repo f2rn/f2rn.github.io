@@ -24,7 +24,7 @@ cover: docker란?
 
 # 2. Docker Architecture 이해하기
 
-![Docker Architecture](IMG-20261214140709743.gif)
+![Docker Architecture](attachments/IMG-20261214140709743.gif)
 
 > 용어 정리
 
