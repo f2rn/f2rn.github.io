@@ -40,9 +40,7 @@ const Toc = ({ contentRef, html }: Props) => {
     if (!root) return;
 
     const used = new Set<string>();
-    const heads = Array.from(
-      root.querySelectorAll<HTMLElement>('h1, h2'),
-    );
+    const heads = Array.from(root.querySelectorAll<HTMLElement>('h1, h2'));
     const next = heads.map((el) => {
       const text = el.textContent ?? '';
       let id = el.id || slugify(text);
@@ -148,7 +146,9 @@ const Toc = ({ contentRef, html }: Props) => {
     e.preventDefault();
     const el = document.getElementById(id);
     if (!el) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
     el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     history.replaceState(null, '', `#${id}`);
   };
@@ -156,7 +156,7 @@ const Toc = ({ contentRef, html }: Props) => {
   return (
     <aside
       aria-label="목차"
-      className="pointer-events-none absolute right-full top-0 mr-10 hidden h-full w-56 xl:block"
+      className="pointer-events-none absolute left-full top-0 ml-8 hidden h-full w-56 xl:block"
     >
       <nav
         ref={navRef}

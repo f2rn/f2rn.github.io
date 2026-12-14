@@ -11,11 +11,15 @@ const MENU: { label: string; to: string }[] = [
 
 const item = 'flex min-h-11 items-center rounded-full px-[18px] text-[17px]';
 
-const Header = ({ pathname }: { pathname: string }) => {
+type Props = { pathname: string; wide?: boolean };
+
+const Header = ({ pathname, wide }: Props) => {
   const [open, setOpen] = React.useState(false);
 
   return (
-    <header className="mx-auto w-full flex max-w-page flex-wrap items-center justify-between gap-4 p-5 md:px-12 md:py-5">
+    <header
+      className={`mx-auto flex w-full flex-wrap items-center justify-between gap-4 p-5 md:py-5 ${wide ? 'md:px-6' : 'max-w-page md:px-12'}`}
+    >
       <Link
         to="/"
         aria-label="홈"

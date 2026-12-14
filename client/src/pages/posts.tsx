@@ -5,6 +5,7 @@ import { tagCounts, tagPath } from '../tags';
 import PostCard from '../components/postcard';
 import Layout from '../components/layout';
 import Seo from '../components/seo';
+import Explorer from '../components/explorer';
 import TagPanel from '../components/tagPanel';
 
 import type { PostMeta } from '../types';
@@ -88,7 +89,7 @@ const IndexPage = ({ data, location }: PageProps<Data>) => {
   };
 
   return (
-    <Layout pathname={location.pathname}>
+    <Layout pathname={location.pathname} sidebar={<Explorer />}>
       <main className="mx-auto flex max-w-page flex-col gap-9 px-6 pb-14 pt-4 md:gap-14 md:px-12 md:pb-[72px] md:pt-10">
         <div className="flex flex-col gap-9 md:flex-row md:items-start md:gap-14">
           <div className={column}>

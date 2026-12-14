@@ -20,10 +20,10 @@ const config: GatsbyConfig = {
             resolve: 'gatsby-remark-images',
             options: { maxWidth: 720, linkImagesToOriginal: false },
           },
+          'gatsby-remark-copy-linked-files',
         ],
       },
     },
-    'gatsby-remark-copy-linked-files',
     {
       resolve: `gatsby-plugin-manifest`,
       options: {
