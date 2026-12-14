@@ -5,7 +5,7 @@ description: docker에 대해서
 date: 2026-12-14
 tags:
   - normaltic-study
-	- docker
+  - docker
 cover: attachment/IMG-20261214110912170
 ---
 
