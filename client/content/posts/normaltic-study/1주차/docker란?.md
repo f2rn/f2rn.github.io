@@ -24,9 +24,9 @@ cover: docker란?
 
 # 2. Docker Architecture 이해하기
 
-![346](attachments/IMG-20261210120100558.gif)
 
-이미지 출처: https://www.linkedin.com/posts/sina-riyahi_docker-architecture-docker-is-an-indispensable-share-7385307491208704000-2djZ/
+![](attachments/IMG-20261214140709743.gif)
+
 
 > 용어 정리
 
