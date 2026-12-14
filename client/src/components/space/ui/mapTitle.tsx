@@ -12,15 +12,9 @@ const MapTitle = () => {
       <h1 className="text-[28px] leading-tight text-accent md:text-[44px]">
         #Home
       </h1>
-      <p className="hidden text-sm text-muted md:block">
+      <p className="hidden text-sm text-muted md:block mt-4">
         글 하나가 별 하나, 같은 주제끼리 별자리로 이어져요
       </p>
-      <Link
-        to="/posts"
-        className="inline-flex min-h-11 items-center text-sm underline"
-      >
-        전체 글 목록 보기
-      </Link>
     </header>
   );
 };
