@@ -23,6 +23,7 @@ const config: GatsbyConfig = {
         ],
       },
     },
+    'gatsby-remark-copy-linked-files',
     {
       resolve: `gatsby-plugin-manifest`,
       options: {

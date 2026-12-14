@@ -9,7 +9,7 @@ tags:
   - was
   - proxy
   - burp-suite
-cover: attachment/IMG-20261214110912170
+cover: burp suite란?
 ---
 
 > burp suite를 설명하기 위해 웹서버, WAS, 프록시에 대한 용어 정리를 모두 끝내고 설명하려고 한다.

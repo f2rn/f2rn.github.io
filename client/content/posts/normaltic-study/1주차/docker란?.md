@@ -6,7 +6,7 @@ date: 2026-12-14
 tags:
   - normaltic-study
   - docker
-cover: attachment/IMG-20261214110912170
+cover: docker란?
 ---
 
 # 1. Docker란 무엇인가?
