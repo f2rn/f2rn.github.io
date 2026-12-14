@@ -80,6 +80,10 @@
     @apply rounded bg-surface-soft px-1.5 py-0.5 text-sm;
   }
 
+  .prose-post hr {
+    @apply my-12 border-t border-surface-raised;
+  }
+
   .prose-post table {
     @apply my-6 block w-fit max-w-full overflow-x-auto border-collapse text-sm;
   }
