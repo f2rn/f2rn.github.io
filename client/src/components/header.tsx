@@ -12,16 +12,14 @@ const MENU: { label: string; to: string }[] = [
 
 const item = 'flex min-h-11 items-center rounded-full px-[18px] text-[17px]';
 
-type Props = { pathname: string; wide?: boolean };
+type Props = { pathname: string };
 
-const Header = ({ pathname, wide }: Props) => {
+const Header = ({ pathname }: Props) => {
   const [open, setOpen] = React.useState(false);
   const [searching, setSearching] = React.useState(false);
 
   return (
-    <header
-      className={`mx-auto flex w-full flex-wrap items-center justify-between gap-4 p-5 md:py-5 ${wide ? 'md:px-6' : 'max-w-page md:px-12'}`}
-    >
+    <header className="mx-auto flex w-full max-w-page flex-wrap items-center justify-between gap-4 p-5 md:px-12 md:py-5">
       <Link
         to="/"
         aria-label="홈"

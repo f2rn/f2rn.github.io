@@ -13,7 +13,7 @@ const Layout = ({ pathname, children, sidebar }: LayoutProps) => (
   <div
     className={`flex flex-col overflow-x-clip ${pathname === '/' ? 'h-dvh min-h-[560px]' : 'min-h-screen'}`}
   >
-    <Header pathname={pathname} wide={Boolean(sidebar)} />
+    <Header pathname={pathname} />
     {sidebar ? (
       <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
         {sidebar}
