@@ -3,6 +3,7 @@ import * as React from 'react';
 import { Link } from 'gatsby';
 
 import Star from './star';
+import Search from './search';
 
 const MENU: { label: string; to: string }[] = [
   { label: 'Home', to: '/' },
@@ -15,6 +16,7 @@ type Props = { pathname: string; wide?: boolean };
 
 const Header = ({ pathname, wide }: Props) => {
   const [open, setOpen] = React.useState(false);
+  const [searching, setSearching] = React.useState(false);
 
   return (
     <header
@@ -28,6 +30,29 @@ const Header = ({ pathname, wide }: Props) => {
         F's
         <Star className="text-accent" />
       </Link>
+
+      <button
+        type="button"
+        className="ml-auto flex h-12 w-12 items-center justify-center rounded-full bg-surface hover:bg-surface-soft md:order-last md:ml-0"
+        aria-label="검색"
+        aria-haspopup="dialog"
+        onClick={() => setSearching(true)}
+      >
+        <svg
+          aria-hidden="true"
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+        >
+          <circle cx="11" cy="11" r="6.5" />
+          <path d="M16 16l4.5 4.5" />
+        </svg>
+      </button>
+      {searching && <Search onClose={() => setSearching(false)} />}
 
       <button
         type="button"
@@ -53,7 +78,7 @@ const Header = ({ pathname, wide }: Props) => {
 
       <nav
         id="site-menu"
-        className={`${open ? 'flex' : 'hidden'} w-full flex-col gap-1 rounded-3xl bg-surface p-1.5 md:flex md:w-auto md:flex-row md:rounded-full`}
+        className={`${open ? 'flex' : 'hidden'} w-full flex-col gap-1 rounded-3xl bg-surface p-1.5 md:ml-auto md:flex md:w-auto md:flex-row md:rounded-full`}
       >
         {MENU.map(({ label, to }) => (
           <Link
