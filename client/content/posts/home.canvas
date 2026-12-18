@@ -3,14 +3,18 @@
 		{"id":"728a3ff94169cc17","type":"text","text":"1주차","x":-900,"y":-260,"width":107,"height":60},
 		{"id":"0e1371529e41ccce","type":"text","text":"normaltic-study","x":-1100,"y":-380,"width":153,"height":60},
 		{"id":"2fcbc1655c2bd4d7","type":"file","file":"posts/normaltic-study/1주차/docker란?.md","x":-760,"y":-360,"width":83,"height":50},
-		{"id":"8ddc841e9db02519","x":-600,"y":-360,"width":172,"height":50,"type":"file","file":"posts/normaltic-study/1주차/burp-suite란?.md"},
-		{"id":"485f5d07d681368c","type":"file","file":"posts/normaltic-study/1주차/1주차-실습.md","x":-600,"y":-257,"width":172,"height":55}
+		{"id":"8ddc841e9db02519","type":"file","file":"posts/normaltic-study/1주차/burp-suite란?.md","x":-600,"y":-360,"width":172,"height":50},
+		{"id":"485f5d07d681368c","type":"file","file":"posts/normaltic-study/1주차/1주차-실습.md","x":-600,"y":-257,"width":172,"height":55},
+		{"id":"f2310faeca0479fc","type":"text","text":"2주차","x":-760,"y":-140,"width":107,"height":60},
+		{"id":"dd8c57564116205c","x":-958,"y":-20,"width":198,"height":51,"type":"file","file":"posts/normaltic-study/2주차/URL 요청 시 브라우저 동작 과정 - 1편(IP).md"}
 	],
 	"edges":[
 		{"id":"8ad0b6549f77e6c2","fromNode":"0e1371529e41ccce","fromSide":"right","toNode":"728a3ff94169cc17","toSide":"top"},
 		{"id":"42642d90661ce778","fromNode":"728a3ff94169cc17","fromSide":"top","toNode":"2fcbc1655c2bd4d7","toSide":"left"},
 		{"id":"80af3f440b2aabc6","fromNode":"2fcbc1655c2bd4d7","fromSide":"right","toNode":"485f5d07d681368c","toSide":"left","toEnd":"none"},
 		{"id":"85af24c84c632985","fromNode":"8ddc841e9db02519","fromSide":"left","toNode":"485f5d07d681368c","toSide":"left","toEnd":"none"},
-		{"id":"54a8ac2a59c592fd","fromNode":"2fcbc1655c2bd4d7","fromSide":"right","toNode":"8ddc841e9db02519","toSide":"left","toEnd":"none"}
+		{"id":"54a8ac2a59c592fd","fromNode":"2fcbc1655c2bd4d7","fromSide":"right","toNode":"8ddc841e9db02519","toSide":"left","toEnd":"none"},
+		{"id":"3407e3f3ed8685a6","fromNode":"728a3ff94169cc17","fromSide":"right","toNode":"f2310faeca0479fc","toSide":"top"},
+		{"id":"5d1fffa7704f5705","fromNode":"f2310faeca0479fc","fromSide":"left","toNode":"dd8c57564116205c","toSide":"top"}
 	]
 }
