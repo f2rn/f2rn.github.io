@@ -2,7 +2,7 @@
 slug: browser-working-2
 title: 브라우저 동작 과정 - 2편(TCP, UDP)
 description: 브라우저 동작 과정에 대해서 (TCP, UDP)
-date: 2026-12-18
+date: 2026-12-19
 tags:
   - TCP
   - UDP
