@@ -1,22 +1,22 @@
 ---
 slug: browser-working-1
-title: 브라우저 동작 과정 - 1편(IP)
-description: 브라우저 동작 과정에 대해서 (IP)
+title: 브라우저 동작 과정 - 1편(IP, DNS)
+description: 브라우저 동작 과정에 대해서 (IP, DNS)
 date: 2026-12-18
 tags:
   - URL
   - CDN
   - DNS
-cover: 브라우저 동작과정(IP)
+cover: 브라우저 동작과정(IP, DNS)
 ---
 
 > 들어가기에 앞서
 
 이번 글의 주제를 정하면서 고민을 많이 했습니다. 그 과정에서 브라우저에 주소를 입력하고 화면이 뜨기까지의 동작 과정을 더 깊이 다뤄보면 좋겠다고 생각했고, 이를 세 편으로 나누어 구성했습니다.
 
-- 1편: IP 연결
-- 2편: TCP/UDP 연결
-- 3편: HTTP/HTTPS 연결
+- 1편: IP/DNS
+- 2편: TCP/UDP
+- 3편: HTTP/HTTPS
 
 혹시 내용이 어려우신 분들은 이런 키워드만 있다고 이해하고 넘어가시면 좋을 것 같습니다.
 
@@ -114,7 +114,7 @@ DNS 레코드는 도메인에 대한 정보를 담은 DNS 데이터의 기본 �
 
 ```
 api.example.com  300  IN A  232.235.235.235
-www.example.com  300  IN CNAME d1234abcd.cloudfront.net.
+www.example.com  300  IN CNAME d1234abcd.cloudfront.net
 prod.example.com 100  IN NS example-prod.com
 ```
 
