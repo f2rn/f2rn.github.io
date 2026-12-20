@@ -6,9 +6,10 @@
 		{"id":"8ddc841e9db02519","type":"file","file":"posts/normaltic-study/1주차/burp-suite란?.md","x":-600,"y":-360,"width":172,"height":50},
 		{"id":"485f5d07d681368c","type":"file","file":"posts/normaltic-study/1주차/1주차-실습.md","x":-600,"y":-257,"width":172,"height":55},
 		{"id":"f2310faeca0479fc","type":"text","text":"2주차","x":-773,"y":-80,"width":107,"height":60},
-		{"id":"dd8c57564116205c","type":"file","file":"posts/normaltic-study/2주차/브라우저 동작 과정 - 1편(IP, DNS).md","x":-956,"y":60,"width":103,"height":50},
-		{"id":"3e601d73e0f698cc","x":-816,"y":60,"width":97,"height":50,"type":"file","file":"posts/normaltic-study/2주차/브라우저 동작 과정 - 3편(HTTP 기본).md"},
-		{"id":"dd6f7ab7bd8ffe79","type":"file","file":"posts/normaltic-study/2주차/브라우저 동작 과정 - 2편(TCP, UDP).md","x":-882,"y":140,"width":89,"height":50}
+		{"id":"dd8c57564116205c","type":"file","file":"posts/normaltic-study/2주차/브라우저 동작 과정 - 1편(IP, DNS).md","x":-1033,"y":100,"width":103,"height":50},
+		{"id":"3e601d73e0f698cc","type":"file","file":"posts/normaltic-study/2주차/브라우저 동작 과정 - 3편(HTTP 기본).md","x":-841,"y":100,"width":97,"height":50},
+		{"id":"dd6f7ab7bd8ffe79","type":"file","file":"posts/normaltic-study/2주차/브라우저 동작 과정 - 2편(TCP, UDP).md","x":-837,"y":225,"width":89,"height":50},
+		{"id":"3937eccd933b5480","x":-1033,"y":305,"width":107,"height":57,"type":"file","file":"posts/normaltic-study/2주차/HTTP 통신 과정 - 1편(HTTP 0.9~2.0).md"}
 	],
 	"edges":[
 		{"id":"8ad0b6549f77e6c2","fromNode":"0e1371529e41ccce","fromSide":"right","toNode":"728a3ff94169cc17","toSide":"top"},
@@ -19,6 +20,7 @@
 		{"id":"5d1fffa7704f5705","fromNode":"f2310faeca0479fc","fromSide":"left","toNode":"dd8c57564116205c","toSide":"top"},
 		{"id":"16ea867cea7cd6af","fromNode":"dd8c57564116205c","fromSide":"right","toNode":"dd6f7ab7bd8ffe79","toSide":"left","toEnd":"none"},
 		{"id":"9d6421330030cef2","fromNode":"728a3ff94169cc17","fromSide":"bottom","toNode":"f2310faeca0479fc","toSide":"top"},
-		{"id":"2d60cfad1ac411b4","fromNode":"dd6f7ab7bd8ffe79","fromSide":"left","toNode":"3e601d73e0f698cc","toSide":"left","toEnd":"none"}
+		{"id":"2d60cfad1ac411b4","fromNode":"dd6f7ab7bd8ffe79","fromSide":"left","toNode":"3e601d73e0f698cc","toSide":"left","toEnd":"none"},
+		{"id":"4e1acc720d5e0f96","fromNode":"dd6f7ab7bd8ffe79","fromSide":"left","toNode":"3937eccd933b5480","toSide":"top","toEnd":"none"}
 	]
 }
