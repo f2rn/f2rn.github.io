@@ -5,12 +5,13 @@
 		{"id":"2fcbc1655c2bd4d7","type":"file","file":"posts/normaltic-study/1주차/docker란?.md","x":-760,"y":-360,"width":83,"height":50},
 		{"id":"8ddc841e9db02519","type":"file","file":"posts/normaltic-study/1주차/burp-suite란?.md","x":-600,"y":-360,"width":172,"height":50},
 		{"id":"485f5d07d681368c","type":"file","file":"posts/normaltic-study/1주차/1주차-실습.md","x":-600,"y":-257,"width":172,"height":55},
-		{"id":"dd8c57564116205c","type":"file","file":"posts/normaltic-study/2주차/브라우저 동작 과정 - 1편(IP, DNS).md","x":-1033,"y":100,"width":103,"height":50},
-		{"id":"dd6f7ab7bd8ffe79","type":"file","file":"posts/normaltic-study/2주차/브라우저 동작 과정 - 2편(TCP, UDP).md","x":-721,"y":212,"width":89,"height":50},
-		{"id":"cb16e962771d9de2","x":-727,"y":340,"width":101,"height":50,"type":"file","file":"posts/normaltic-study/2주차/HTTP 동작 과정 - 2편(HTTP 3.0).md"},
-		{"id":"3937eccd933b5480","type":"file","file":"posts/normaltic-study/2주차/HTTP 동작 과정 - 1편(HTTP 0.9~2.0).md","x":-1086,"y":262,"width":107,"height":57},
-		{"id":"3e601d73e0f698cc","type":"file","file":"posts/normaltic-study/2주차/브라우저 동작 과정 - 3편(HTTP 기본).md","x":-793,"y":100,"width":97,"height":50},
-		{"id":"f2310faeca0479fc","type":"text","text":"2주차","x":-721,"y":-120,"width":107,"height":60}
+		{"id":"f2310faeca0479fc","type":"text","text":"2주차","x":-721,"y":-120,"width":107,"height":60},
+		{"id":"dd8c57564116205c","type":"file","file":"posts/normaltic-study/2주차/브라우저 동작 과정 - 1편(IP, DNS).md","x":-582,"y":0,"width":103,"height":50},
+		{"id":"3e601d73e0f698cc","type":"file","file":"posts/normaltic-study/2주차/브라우저 동작 과정 - 3편(HTTP 기본).md","x":-476,"y":137,"width":97,"height":50},
+		{"id":"dd6f7ab7bd8ffe79","type":"file","file":"posts/normaltic-study/2주차/브라우저 동작 과정 - 2편(TCP, UDP).md","x":-379,"y":0,"width":89,"height":50},
+		{"id":"3937eccd933b5480","type":"file","file":"posts/normaltic-study/2주차/HTTP 동작 과정 - 1편(HTTP 0.9~2.0).md","x":-260,"y":134,"width":107,"height":57},
+		{"id":"cb16e962771d9de2","type":"file","file":"posts/normaltic-study/2주차/HTTP 동작 과정 - 2편(HTTP 3.0).md","x":-120,"y":0,"width":101,"height":50},
+		{"id":"b9f148bd5eb45e1c","x":0,"y":128,"width":118,"height":70,"type":"file","file":"posts/normaltic-study/2주차/2주차-실습.md"}
 	],
 	"edges":[
 		{"id":"8ad0b6549f77e6c2","fromNode":"0e1371529e41ccce","fromSide":"right","toNode":"728a3ff94169cc17","toSide":"top"},
@@ -18,12 +19,12 @@
 		{"id":"80af3f440b2aabc6","fromNode":"2fcbc1655c2bd4d7","fromSide":"right","toNode":"485f5d07d681368c","toSide":"left","toEnd":"none"},
 		{"id":"85af24c84c632985","fromNode":"8ddc841e9db02519","fromSide":"left","toNode":"485f5d07d681368c","toSide":"left","toEnd":"none"},
 		{"id":"54a8ac2a59c592fd","fromNode":"2fcbc1655c2bd4d7","fromSide":"right","toNode":"8ddc841e9db02519","toSide":"left","toEnd":"none"},
-		{"id":"5d1fffa7704f5705","fromNode":"f2310faeca0479fc","fromSide":"left","toNode":"dd8c57564116205c","toSide":"top"},
-		{"id":"5bb2388294a25b32","fromNode":"dd8c57564116205c","fromSide":"right","toNode":"3e601d73e0f698cc","toSide":"left","toEnd":"none"},
-		{"id":"f48accc408085907","fromNode":"dd8c57564116205c","fromSide":"right","toNode":"3937eccd933b5480","toSide":"right","toEnd":"none"},
-		{"id":"20f7a7f4946bee73","fromNode":"3e601d73e0f698cc","fromSide":"left","toNode":"dd6f7ab7bd8ffe79","toSide":"left","toEnd":"none"},
-		{"id":"032f0e7ef624f14e","fromNode":"dd6f7ab7bd8ffe79","fromSide":"left","toNode":"cb16e962771d9de2","toSide":"left","toEnd":"none"},
-		{"id":"6064efe62c1cf9b2","fromNode":"3937eccd933b5480","fromSide":"right","toNode":"cb16e962771d9de2","toSide":"left","toEnd":"none"},
-		{"id":"92e7509e5a72e716","fromNode":"728a3ff94169cc17","fromSide":"right","toNode":"f2310faeca0479fc","toSide":"top"}
+		{"id":"92e7509e5a72e716","fromNode":"728a3ff94169cc17","fromSide":"right","toNode":"f2310faeca0479fc","toSide":"top"},
+		{"id":"36720e76c1ec721d","fromNode":"dd8c57564116205c","fromSide":"bottom","toNode":"3e601d73e0f698cc","toSide":"top"},
+		{"id":"dd99c0b93e180d2d","fromNode":"3e601d73e0f698cc","fromSide":"top","toNode":"dd6f7ab7bd8ffe79","toSide":"bottom"},
+		{"id":"ebeaeddf4673b96d","fromNode":"dd6f7ab7bd8ffe79","fromSide":"bottom","toNode":"3937eccd933b5480","toSide":"top"},
+		{"id":"60e8bbede8a20219","fromNode":"3937eccd933b5480","fromSide":"top","toNode":"cb16e962771d9de2","toSide":"bottom"},
+		{"id":"db63655537991e60","fromNode":"cb16e962771d9de2","fromSide":"bottom","toNode":"b9f148bd5eb45e1c","toSide":"top"},
+		{"id":"bf6ae6cdc2cff24f","fromNode":"f2310faeca0479fc","fromSide":"right","toNode":"dd8c57564116205c","toSide":"top"}
 	]
 }
