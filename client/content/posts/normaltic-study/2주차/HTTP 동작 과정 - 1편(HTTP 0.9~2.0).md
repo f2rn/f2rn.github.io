@@ -255,6 +255,8 @@ HTTP/2는 스트림을 활용해 요청과 응답의 순서에 구애받지 않�
 
 HTTP/3는 이 문제를 해결하려고 TCP 대신 UDP 위에서 동작하는 QUIC 프로토콜을 사용합니다. 구체적인 해결 방식은 HTTP/3에서 자세히 알아보도록 하자.
 
+---
+
 # 5. 참고자료
 
 https://inpa.tistory.com/entry/WEB-%F0%9F%8C%90-HTTP-09-HTTP-30-%EA%B9%8C%EC%A7%80-%EC%95%8C%EC%95%84%EB%B3%B4%EB%8A%94-%ED%86%B5%EC%8B%A0-%EA%B8%B0%EC%88%A0
