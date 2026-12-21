@@ -10,7 +10,7 @@ cover: HTTP 0.9 ~ 2.0
 
 > 들어가기에 앞서
 
-[브라우저 동작과정 1편](https://f2rn.github.io/posts/browser-working-1/)에서는 URL 파싱과 DNS 조회를, [2편](https://f2rn.github.io/posts/browser-working-2/)에서는 TCP와 TLS로 서버와 연결을 맺는 과정을 정리했습니다. 3편에서는 그 연결 위에서 오가는 HTTP의 정의와 특징, 상태 코드, 메시지 구조, 메서드를 살펴봤습니다.
+[브라우저 동작과정 1편](https://f2rn.github.io/posts/browser-working-1/)에서는 URL 파싱과 DNS 조회를, [2편](https://f2rn.github.io/posts/browser-working-2/)에서는 TCP와 TLS로 서버와 연결을 맺는 과정을 정리했습니다. [3편](https://f2rn.github.io/posts/browser-working-3/)에서는 그 연결 위에서 오가는 HTTP의 정의와 특징, 상태 코드, 메시지 구조, 메서드를 살펴봤습니다.
 
 이 글에서는 HTTP가 0.9부터 2까지 어떤 문제를 만났고, 어떻게 해결하며 발전해 왔는지 정리합니다. 버전마다 기능을 외우기보다 "이전 버전의 어떤 불편함이 다음 버전을 만들었는가"를 따라가며 읽으면 이해하기 쉽습니다.
 
