@@ -71,11 +71,11 @@ QUIC에서는 스트림 단위의 요청을 Frame 단위로 나누고, 여러 �
 
 아래 그림처럼 만약에 전송한 frame 중 하나가 유실되었다고 가정한다면
 
-![](attachments/스크린샷%202026-12-21%20오후%2012.41.13.png)
+![](attachments/IMG-20261221124113000.png)
 
 받는 쪽은 ACK 프레임이 담긴 패킷을 보내는 쪽에 전송합니다. ACK 프레임에는 받은 패킷 번호의 범위만 담겨 있어서, 그림에서 처럼 서 22번 패킷에 어떤 Frame(Stream 2, offset 1000)이 담겨 있었는지 확인하고, 그 Frame만 새 패킷에 담아 다시 보냅니다.
 
-![](attachments/스크린샷%202026-12-21%20오후%201.07.50.png)
+![](attachments/IMG-20261221130750000.png)
 
 TCP와 달리 QUIC는 위 그림처럼 요청마다 스트림을 따로 관리하기 때문에 패킷이 유실되면 보내는 쪽이 ACK에서 빠진 패킷 번호를 보고, 그 패킷에 담겼던 Frame만 새 패킷에 담아 다시 보냅니다. 받는 쪽에서도 유실된 Frame이 속한 스트림만 기다리고, 다른 스트림의 데이터는 기다리지 않고 바로 처리합니다. 즉 QUIC에서는 유실된 데이터만 다시 받으면 되고, 나머지 데이터는 지연 없이 전달됩니다.
 
@@ -89,7 +89,7 @@ TCP는 연결을 구분하기 위해 클라이언트 IP, PORT, 서버 IP, PORT �
 
 이를 Connection Migration이라고 합니다.
 
-![](attachments/스크린샷%202026-12-21%20오후%201.25.17.png)
+![](attachments/IMG-20261221132517000.png)
 
 하지만 이런 이런 똑같은 Connection ID만 사용한다면 해커가 네트워크를 통해 사용자를 추적하여 보안 문제 또한 일어날 수 있다. 그래서 QUIC는 새 네트워크가 사용될 때마다 Connection ID를 변경하는 것이 좋아보인다.
 
@@ -103,7 +103,7 @@ QUIC HandShake를 이해하기 위해서는 TCP와 TLS 3-way HandShake를 이해
 
 > TCP + TLS 1.2
 
-![](attachments/스크린샷%202026-12-21%20오후%202.27.22.png)
+![](attachments/IMG-20261221142722000.png)
 
 위 그림처럼 3-RTT로 구성되어 있습니다.
 
@@ -113,7 +113,7 @@ QUIC HandShake를 이해하기 위해서는 TCP와 TLS 3-way HandShake를 이해
 
 > TCP + TLS 1.3
 
-![](attachments/스크린샷%202026-12-21%20오후%202.50.07.png)
+![](attachments/IMG-20261221145007000.png)
 
 TLS 1.3은 키 교환을 (EC)DHE로 한정하고, 클라이언트가 첫 메시지(ClientHello)에 DH 공개값(`key_share`)을 미리 담아 보냅니다. 서버도 ServerHello에서 자신의 공개값을 돌려주므로, 별도의 ServerKeyExchange와 ClientKeyExchange 없이 첫 왕복만으로 양쪽이 같은 키를 계산할 수 있습니다. 그 결과 TLS 핸드셰이크가 2 RTT에서 1 RTT로 줄었고, TCP 연결 설정(1 RTT)을 합친 전체로는 3 RTT에서 2 RTT가 되었습니다.
 
@@ -121,7 +121,7 @@ TLS 1.3은 키 교환을 (EC)DHE로 한정하고, 클라이언트가 첫 메시�
 
 > QUIC + TLS 1.3
 
-![](attachments/스크린샷%202026-12-21%20오후%203.05.26.png)
+![](attachments/IMG-20261221150526000.png)
 
 QUIC + TLS 1.3 연결은 기존 TCP 3-way handshake 과정이 아예 없어집니다. 뿐만 아니라 QUIC-TLS 프로토콜을 활용해 연결과 암호화를 위한 공개값(키) 교환을 함께 설정합니다. 이를 통해 QUIC 시작 단계에서 왕복 1회(1-RTT)로 줄일 수 있습니다.
 
